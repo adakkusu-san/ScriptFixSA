@@ -3137,7 +3137,6 @@ passed_a_checkpoint_triathalon:
 GOTO exit_locate_loop_triathalon
 
 tri_add_first_blip:
-	REMOVE_BLIP	first_blip_triathalon
 	ADD_BLIP_FOR_COORD racer_cp_x_triathalon[i] racer_cp_y_triathalon[i] racer_cp_z_triathalon[i] first_blip_triathalon
 	CHANGE_BLIP_COLOUR first_blip_triathalon RED
 	CHANGE_BLIP_DISPLAY first_blip_triathalon BLIP_ONLY
@@ -3145,7 +3144,6 @@ tri_add_first_blip:
 RETURN
 
 tri_add_second_blip:
-	REMOVE_BLIP	second_blip_triathalon
 	ADD_BLIP_FOR_COORD second_cp_triathalonx second_cp_triathalony second_cp_triathalonz second_blip_triathalon
 	CHANGE_BLIP_COLOUR second_blip_triathalon RED
 	CHANGE_BLIP_DISPLAY second_blip_triathalon BLIP_ONLY

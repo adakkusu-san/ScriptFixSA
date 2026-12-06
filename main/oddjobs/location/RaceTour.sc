@@ -1443,9 +1443,9 @@ case MAIN_RACE_LOOP_B
 							IF out_of_car_flag = 1
 								CLEAR_THIS_PRINT RACES21
 								racer_cp_z[a] -= 1000.0
+								REMOVE_BLIP	first_blip
+								REMOVE_BLIP	second_blip // FIXEDGROVE
 								if interior_race = 0
-									REMOVE_BLIP	first_blip
-									REMOVE_BLIP	second_blip // FIXEDGROVE
 									c = 0
 									temp_int = total_racers - 1
 									WHILE c < temp_int

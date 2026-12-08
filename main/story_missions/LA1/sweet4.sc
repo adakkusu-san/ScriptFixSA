@@ -55,7 +55,7 @@ MISSION_END
 	LVAR_INT sw4_player_group sw4_passenger sw4_forty 
 	VAR_INT sw4_health_display sw4_health
 	LVAR_FLOAT sw4_closest_ped_dist sw4_gosub_dist sw4_anim_time
-	LVAR_INT sw4_char_model[3] sw4_char_select sw4_int sw4_int2 sw4_blip_time // FIXEDGROVE
+	LVAR_INT sw4_char_model[3] sw4_char_select sw4_int sw4_int2 sw4_blip_time sw4_spray_blip // FIXEDGROVE
 
 // ---- Dialogue
 	LVAR_TEXT_LABEL sw4_text[62]
@@ -2173,8 +2173,9 @@ IF sw4_stage = 5
 			ENDIF
 			LOCK_CAR_DOORS sw4_player_car CARLOCK_UNLOCKED
 			CLEAR_ONSCREEN_COUNTER sw4_health_display
-			REMOVE_BLIP spray_shop1
-			ADD_SPRITE_BLIP_FOR_COORD 2067.4 -1831.2 13.5 RADAR_SPRITE_SPRAY spray_shop1
+			CHANGE_BLIP_DISPLAY spray_shop1 NEITHER
+			REMOVE_BLIP sw4_spray_blip
+			ADD_SPRITE_BLIP_FOR_COORD 2067.4 -1831.2 13.5 RADAR_SPRITE_SPRAY sw4_spray_blip
 			GET_GAME_TIMER sw4_blip_timer_start
 			SET_PED_DENSITY_MULTIPLIER 0.5
 			sw4_int = 0
@@ -2206,7 +2207,7 @@ ENDIF
 	CASE 0
 		IF sw4_blip_timer_diff > sw4_blip_time
 			PRINT_HELP ( SWE4_07 ) // Marked on Radar as a Spray can
-			REMOVE_BLIP	spray_shop1
+			CHANGE_BLIP_DISPLAY sw4_spray_blip NEITHER
 			sw4_blip_time += 500
 			sw4_blip_counter++
 		ENDIF
@@ -2221,8 +2222,7 @@ ENDIF
 	CASE 15
 	CASE 17
 		IF sw4_blip_timer_diff > sw4_blip_time
-			REMOVE_BLIP	spray_shop1
-			ADD_SPRITE_BLIP_FOR_COORD 2067.4 -1831.2 13.5 RADAR_SPRITE_SPRAY spray_shop1
+			CHANGE_BLIP_DISPLAY sw4_spray_blip BOTH
 			sw4_blip_time += 500
 			sw4_blip_counter++
 		ENDIF
@@ -2238,9 +2238,10 @@ ENDIF
 	CASE 18
 	CASE 19
 		IF sw4_blip_timer_diff > sw4_blip_time
-			REMOVE_BLIP	spray_shop1
+			CHANGE_BLIP_DISPLAY sw4_spray_blip NEITHER
 		IF sw4_blip_counter = 19
-			ADD_SPRITE_BLIP_FOR_COORD 2067.4 -1831.2 13.5 RADAR_SPRITE_SPRAY spray_shop1
+			CHANGE_BLIP_DISPLAY spray_shop1 BOTH
+			REMOVE_BLIP	sw4_spray_blip
 			REMOVE_BLIP	sw4_spray_marker
 			ADD_BLIP_FOR_COORD 2075.55 -1831.09 12.21 sw4_spray_marker
 		ELSE
@@ -2283,8 +2284,7 @@ IF sw4_stage = 7
 			SET_FREE_RESPRAYS OFF
 			PRINT_HELP ( WANT_L )
 			ADD_BLIP_FOR_COORD sw4_player_car_x sw4_player_car_y sw4_player_car_z sw4_end_blip
-			REMOVE_BLIP spray_shop1
-			ADD_SHORT_RANGE_SPRITE_BLIP_FOR_COORD 2067.4 -1831.2 13.5 RADAR_SPRITE_SPRAY spray_shop1
+			CHANGE_BLIP_DISPLAY spray_shop1 BOTH
 			GET_GAME_TIMER sw4_timer_start[0]
 			GET_GAME_TIMER sw4_text_timer_start
 			sw4_help = 3
@@ -2943,9 +2943,9 @@ mission_cleanup_sweet4:
 	sw4_int++
 	ENDWHILE
 
-	REMOVE_BLIP spray_shop1
+	CHANGE_BLIP_DISPLAY spray_shop1 BOTH
 	REMOVE_BLIP sw4_spray_marker
-	ADD_SHORT_RANGE_SPRITE_BLIP_FOR_COORD 2067.4 -1831.2 13.5 RADAR_SPRITE_SPRAY spray_shop1
+	REMOVE_BLIP sw4_spray_blip
 
 	SET_FREE_RESPRAYS OFF
 

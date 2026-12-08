@@ -399,24 +399,28 @@ if loaded_tex_ld_slot = 1
 		
 		
 		SET_SPRITES_DRAW_BEFORE_FADE TRUE
-		if temp_integer_2 = cherry
-			DRAW_SPRITE	1 x_temp reel_sprite_y[0] 64.0 64.0 200 200 200 255
-		endif
-		if temp_integer_2 = grape
-			DRAW_SPRITE	2 x_temp reel_sprite_y[0] 64.0 64.0 200 200 200 255
-		endif
-		if temp_integer_2 = r_69
-			DRAW_SPRITE	3 x_temp reel_sprite_y[0] 64.0 64.0 200 200 200 255
-		endif
-		if temp_integer_2 = bell
-			DRAW_SPRITE	4 x_temp reel_sprite_y[0] 64.0 64.0 200 200 200 255
-		endif
-		if temp_integer_2 = bar1_o
-			DRAW_SPRITE	5 x_temp reel_sprite_y[0] 64.0 64.0 200 200 200 255
-		endif
-		if temp_integer_2 = bar2_o
-			DRAW_SPRITE	6 x_temp reel_sprite_y[0] 64.0 64.0 200 200 200 255
-		endif
+		SWITCH temp_integer_2
+		CASE slot_cherry
+			i = 1
+		BREAK
+		CASE slot_grape
+			i = 2
+		BREAK
+		CASE slot_r_69
+			i = 3
+		BREAK
+		CASE slot_bell
+			i = 4
+		BREAK
+		CASE slot_bar1_o
+			i = 5
+		BREAK
+		CASE slot_bar2_o
+			i = 6
+		BREAK
+		ENDSWITCH
+		DRAW_SPRITE	i x_temp reel_sprite_y[0] 64.0 64.0 200 200 200 255
+
 		++ an
 	endwhile
 	

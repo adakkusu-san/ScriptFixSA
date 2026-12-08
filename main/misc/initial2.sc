@@ -8,76 +8,72 @@ VAR_INT temp_integer_1 temp_integer_2 temp_integer_3 temp_integer_4 an
 VAR_FLOAT temp_float_1 temp_float_2 temp_float_3 x_temp y_temp z_temp
 
 //SLOT MACHINE
-VAR_INT	cherry
-VAR_INT	grape
-VAR_INT	r_69
-VAR_INT	bell
-VAR_INT	bar1_o
-VAR_INT	bar2_o
-cherry = 25
-grape  = 100
-r_69   = 250
-bell   = 500
-bar1_o = 1000
-bar2_o = 5000
+VAR_INT slot_unused1 slot_unused2 slot_unused3 slot_unused4 slot_unused5 slot_unused6
+
+CONST_INT slot_cherry 25
+CONST_INT slot_grape 100
+CONST_INT slot_r_69 250
+CONST_INT slot_bell 500
+CONST_INT slot_bar1_o 1000
+CONST_INT slot_bar2_o 5000
 
 VAR_INT reel1_winnings[18] reel2_winnings[18] reel3_winnings[18]
-reel1_winnings[0]  = bar2_o
-reel1_winnings[1]  = r_69
-reel1_winnings[2]  = bar1_o
-reel1_winnings[3]  = bell
-reel1_winnings[4]  = cherry
-reel1_winnings[5]  = grape
-reel1_winnings[6]  = cherry
-reel1_winnings[7]  = grape
-reel1_winnings[8]  = bell
-reel1_winnings[9]  = r_69
-reel1_winnings[10] = bell
-reel1_winnings[11] = bar1_o
-reel1_winnings[12] = cherry
-reel1_winnings[13] = grape
-reel1_winnings[14] = r_69
-reel1_winnings[15] = grape
-reel1_winnings[16] = bell
-reel1_winnings[17] = cherry
+reel1_winnings[0]  = slot_bar2_o
+reel1_winnings[1]  = slot_r_69
+reel1_winnings[2]  = slot_bar1_o
+reel1_winnings[3]  = slot_bell
+reel1_winnings[4]  = slot_cherry
+reel1_winnings[5]  = slot_grape
+reel1_winnings[6]  = slot_cherry
+reel1_winnings[7]  = slot_grape
+reel1_winnings[8]  = slot_bell
+reel1_winnings[9]  = slot_r_69
+reel1_winnings[10] = slot_bell
+reel1_winnings[11] = slot_bar1_o
+reel1_winnings[12] = slot_cherry
+reel1_winnings[13] = slot_grape
+reel1_winnings[14] = slot_r_69
+reel1_winnings[15] = slot_grape
+reel1_winnings[16] = slot_bell
+reel1_winnings[17] = slot_cherry
 
-reel2_winnings[0] = r_69
-reel2_winnings[1] = bell
-reel2_winnings[2] = cherry
-reel2_winnings[3] = grape
-reel2_winnings[4] = bar2_o
-reel2_winnings[5] = bell
-reel2_winnings[6] = grape
-reel2_winnings[7] = cherry
-reel2_winnings[8] = bell
-reel2_winnings[9] = bar1_o
-reel2_winnings[10] = grape
-reel2_winnings[11] = r_69
-reel2_winnings[12] = cherry
-reel2_winnings[13] = bar1_o
-reel2_winnings[14] = cherry
-reel2_winnings[15] = r_69
-reel2_winnings[16] = bell
-reel2_winnings[17] = grape
+reel2_winnings[0] = slot_r_69
+reel2_winnings[1] = slot_bell
+reel2_winnings[2] = slot_cherry
+reel2_winnings[3] = slot_grape
+reel2_winnings[4] = slot_bar2_o
+reel2_winnings[5] = slot_bell
+reel2_winnings[6] = slot_grape
+reel2_winnings[7] = slot_cherry
+reel2_winnings[8] = slot_bell
+reel2_winnings[9] = slot_bar1_o
+reel2_winnings[10] = slot_grape
+reel2_winnings[11] = slot_r_69
+reel2_winnings[12] = slot_cherry
+reel2_winnings[13] = slot_bar1_o
+reel2_winnings[14] = slot_cherry
+reel2_winnings[15] = slot_r_69
+reel2_winnings[16] = slot_bell
+reel2_winnings[17] = slot_grape
 
-reel3_winnings[0] = grape
-reel3_winnings[1] = cherry
-reel3_winnings[2] = r_69
-reel3_winnings[3] = bell
-reel3_winnings[4] = grape
-reel3_winnings[5] = bell
-reel3_winnings[6] = r_69
-reel3_winnings[7] = grape
-reel3_winnings[8] = cherry
-reel3_winnings[9] = bar1_o
-reel3_winnings[10] = bar2_o
-reel3_winnings[11] = cherry
-reel3_winnings[12] = bell
-reel3_winnings[13] = r_69
-reel3_winnings[14] = grape
-reel3_winnings[15] = bar1_o
-reel3_winnings[16] = bell
-reel3_winnings[17] = cherry
+reel3_winnings[0] = slot_grape
+reel3_winnings[1] = slot_cherry
+reel3_winnings[2] = slot_r_69
+reel3_winnings[3] = slot_bell
+reel3_winnings[4] = slot_grape
+reel3_winnings[5] = slot_bell
+reel3_winnings[6] = slot_r_69
+reel3_winnings[7] = slot_grape
+reel3_winnings[8] = slot_cherry
+reel3_winnings[9] = slot_bar1_o
+reel3_winnings[10] = slot_bar2_o
+reel3_winnings[11] = slot_cherry
+reel3_winnings[12] = slot_bell
+reel3_winnings[13] = slot_r_69
+reel3_winnings[14] = slot_grape
+reel3_winnings[15] = slot_bar1_o
+reel3_winnings[16] = slot_bell
+reel3_winnings[17] = slot_cherry
 
 var_float reel_sprite_x[5] reel_sprite_y[5]
 reel_sprite_x[0] = 261.3555 

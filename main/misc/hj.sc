@@ -65,18 +65,9 @@ IF ARE_ANY_CAR_CHEATS_ACTIVATED
 ENDIF
 
 IF IS_CHAR_IN_ANY_TRAIN scplayer
-	GOTO mission_start_hj
-ENDIF
-
-IF IS_CHAR_IN_FLYING_VEHICLE scplayer
-	GOTO mission_start_hj
-ENDIF
-
-IF IS_CHAR_IN_ANY_BOAT scplayer
-	GOTO mission_start_hj
-ENDIF
-
-IF IS_CHAR_IN_model scplayer vortex
+OR IS_CHAR_IN_FLYING_VEHICLE scplayer
+OR IS_CHAR_IN_ANY_BOAT scplayer
+OR IS_CHAR_IN_model scplayer vortex
 	GOTO mission_start_hj
 ENDIF
 
@@ -321,6 +312,7 @@ IF stunt_flags_hj > 0
 	cash_reward /= 5
 	ADD_SCORE player1 cash_reward
 
+/*
     IF stunt_flags_hj = 1
     	PRINT_WITH_NUMBER HJ_IS cash_reward 2000 1 //"INSANE STUNT BONUS"
 		REGISTER_inT_STAT BEST_STUNT 1
@@ -340,6 +332,29 @@ IF stunt_flags_hj > 0
     	PRINT_WITH_NUMBER HJ_QIS cash_reward 2000 1 //"QUADRUPLE INSANE STUNT BONUS"
 		REGISTER_inT_STAT BEST_STUNT 7
     ENDIF
+*/
+
+    SWITCH stunt_flags_hj
+    CASE 1
+    	PRINT_WITH_NUMBER HJ_IS cash_reward 2000 1 //"INSANE STUNT BONUS"
+		REGISTER_inT_STAT BEST_STUNT 1
+    BREAK
+
+    CASE 2
+    	PRINT_WITH_NUMBER HJ_DIS cash_reward 2000 1 //"DOUBLE INSANE STUNT BONUS"
+		REGISTER_inT_STAT BEST_STUNT 3
+    BREAK
+
+    CASE 3
+    	PRINT_WITH_NUMBER HJ_TIS cash_reward 2000 1 //"TRIPLE INSANE STUNT BONUS"
+		REGISTER_inT_STAT BEST_STUNT 5
+    BREAK
+
+    CASE 4
+    	PRINT_WITH_NUMBER HJ_QIS cash_reward 2000 1 //"QUADRUPLE INSANE STUNT BONUS"
+		REGISTER_inT_STAT BEST_STUNT 7
+    BREAK
+    ENDSWITCH
 
 	IF ARE_MEASUREMENTS_IN_METRES
 	    PRINT_WITH_6_NUMBERS HJSTAT jumpdistance_int_hj distance_decimals_int_hj height_int_hj height_decimals_int_hj counter_stunt_rolls_hj total_rotation_int 5000 5
@@ -351,6 +366,8 @@ IF stunt_flags_hj > 0
 ENDIF
 
 GOTO mission_start_hj
+
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPA
 
 MISSION_END
  

@@ -2136,42 +2136,6 @@ ELSE //call_number IS >= COOCHIE_MOBILE
 		cell_index_end = 1
 	BREAK
 	 
-	CASE COOCHIE_DUMP
-		//Denise Robinson
-		$mobile_print_labels[0] = &MDEN_1A	//Yo.
-		$mobile_print_labels[1] = &MDEN_1B	//Chickenhead asshole! 
-		$mobile_print_labels[2] = &MDEN_1C	//What? Denise?
-		$mobile_print_labels[3] = &MDEN_1D	//Don’t even think about sweet-talking me, you no good crack pusher!
-		$mobile_print_labels[4] = &MDEN_1E	//What? What you on about, girl?
-		$mobile_print_labels[5] = &MDEN_1F	//I’d heard the rumours about you Grove Street cluckers, about Big Smoke an’all,
-		$mobile_print_labels[6] = &MDEN_1G	//but I thought I’ll give that boy a chance.
-		$mobile_print_labels[7] = &MDEN_1H	//But all my friends were right.
-		$mobile_print_labels[8] = &MDEN_1J	//Only some base-pushing asshole would treat a girl like this!
-		$mobile_print_labels[9] = &MDEN_1K	//Now wait a minute!
-		$mobile_print_labels[10] = &MDEN_1L	//Can it, Carl. We’re over, finished.
-
-		mobile_audio_labels[0] = SOUND_MDEN_1A	//Yo.
-		mobile_audio_labels[1] = SOUND_MDEN_1B	//Chickenhead asshole! 
-		mobile_audio_labels[2] = SOUND_MDEN_1C	//What? Denise?
-		mobile_audio_labels[3] = SOUND_MDEN_1D	//Don’t even think about sweet-talking me, you no good crack pusher!
-		mobile_audio_labels[4] = SOUND_MDEN_1E	//What? What you on about, girl?
-		mobile_audio_labels[5] = SOUND_MDEN_1F	//I’d heard the rumours about you Grove Street cluckers, about Big Smoke an’all,
-		mobile_audio_labels[6] = SOUND_MDEN_1G	//but I thought I’ll give that boy a chance.
-		mobile_audio_labels[7] = SOUND_MDEN_1H	//But all my friends were right.
-		mobile_audio_labels[8] = SOUND_MDEN_1J	//Only some base-pushing asshole would treat a girl like this!
-		mobile_audio_labels[9] = SOUND_MDEN_1K	//Now wait a minute!
-		mobile_audio_labels[10] = SOUND_MDEN_1L	//Can it, Carl. We’re over, finished.	 
-
-		mobile_speaker[0] = SPEAKER_PLAYER
-		mobile_speaker[1] = SPEAKER_NULL
-		mobile_speaker[2] = SPEAKER_PLAYER
-		mobile_speaker[4] = SPEAKER_PLAYER
-		mobile_speaker[9] = SPEAKER_PLAYER
-
-		cell_index_end = 10
-	BREAK 
-
-
 	CASE MICHELLE_MOBILE
 			
 		$mobile_print_labels[0] = &MMICH2A //Yo, Carl, it’s Michelle. You want to come over and talk cam shafts?
@@ -2252,37 +2216,6 @@ ELSE //call_number IS >= COOCHIE_MOBILE
 
 		cell_index_end = 1
 	BREAK
-
-	CASE MICHELLE_DUMP
-		//Michelle Cannes		
-		$mobile_print_labels[0] = &MMICH1A	//Johnson by name, Johnson by nature!
-		$mobile_print_labels[1] = &MMICH1B	//You got that right, dick-for-brains! 
-		$mobile_print_labels[2] = &MMICH1C	//Hey, Michelle, what’s up, baby?
-		$mobile_print_labels[3] = &MMICH1D	//You don’t know? Carl, you are a walking passion killer! 
-		$mobile_print_labels[4] = &MMICH1E	//You haven’t one clue what a woman wants or how a lady likes to be treated!
-		$mobile_print_labels[5] = &MMICH1F	//C’mon, Michelle, I’m a fool for you, girl!
-		$mobile_print_labels[6] = &MMICH1G	//Fool’s the word, alright, pig-headed asshole fool!
-		$mobile_print_labels[7] = &MMICH1H	//We’re over, ok? Don’t bother coming ‘round any more!
-		$mobile_print_labels[8] = &MMICH1J	//Michelle, baby... Michelle?
-
-		mobile_audio_labels[0] = SOUND_MMICH1A	//Johnson by name, Johnson by nature!
-		mobile_audio_labels[1] = SOUND_MMICH1B	//You got that right, dick-for-brains!  
-		mobile_audio_labels[2] = SOUND_MMICH1C	//Hey, Michelle, what’s up, baby?
-		mobile_audio_labels[3] = SOUND_MMICH1D	//You don’t know? Carl, you are a walking passion killer! 
-		mobile_audio_labels[4] = SOUND_MMICH1E	//You haven’t one clue what a woman wants or how a lady likes to be treated!
-		mobile_audio_labels[5] = SOUND_MMICH1F	//C’mon, Michelle, I’m a fool for you, girl!
-		mobile_audio_labels[6] = SOUND_MMICH1G	//Fool’s the word, alright, pig-headed asshole fool!
-		mobile_audio_labels[7] = SOUND_MMICH1H	//We’re over, ok? Don’t bother coming ‘round any more!
-		mobile_audio_labels[8] = SOUND_MMICH1J	//Michelle, baby... Michelle?
-
-		mobile_speaker[0] = SPEAKER_PLAYER
-		mobile_speaker[1] = SPEAKER_NULL
-		mobile_speaker[2] = SPEAKER_PLAYER
-		mobile_speaker[5] = SPEAKER_PLAYER
-		mobile_speaker[8] = SPEAKER_PLAYER
-
-		cell_index_end = 8
-	BREAK 
 
 	CASE KYLIE_MOBILE
 			
@@ -2365,40 +2298,6 @@ ELSE //call_number IS >= COOCHIE_MOBILE
 		cell_index_end = 1
 	BREAK
 
-	CASE KYLIE_DUMP
-		//Helena Wankstein		
-		$mobile_print_labels[0] = &MHEL_1A	//Yo, Johnson’s the name and loving’s my game!
-		$mobile_print_labels[1] = &MHEL_1B	//You bastard waste of space!
-		$mobile_print_labels[2] = &MHEL_1C	//Helena? Whoa, now, I thought you was someone else!
-		$mobile_print_labels[3] = &MHEL_1D	//Another ho, or one of your gang banging chums?
-		$mobile_print_labels[4] = &MHEL_1E	//Chums? Girl you gotta get out more!
-		$mobile_print_labels[5] = &MHEL_1F	//Well if the option is getting out with you or shooting my own leg off, I’m reaching for the gun!
-		$mobile_print_labels[6] = &MHEL_1G	//Look, Helena, girl-
-		$mobile_print_labels[7] = &MHEL_1H	//Don’t you ‘girl’ me! I’m not one of your ghetto friends! In fact, I’m not your friend at all!
-		$mobile_print_labels[8] = &MHEL_1J	//Goodbye, Carl Johnson!
-		$mobile_print_labels[9] = &MHEL_1K	//Helena gimme a break! Helena? Shit.
-
-		mobile_audio_labels[0] = SOUND_MHEL_1A	//Yo, Johnson’s the name and loving’s my game!
-		mobile_audio_labels[1] = SOUND_MHEL_1B	//You bastard waste of space! 
-		mobile_audio_labels[2] = SOUND_MHEL_1C	//Helena? Whoa, now, I thought you was someone else!
-		mobile_audio_labels[3] = SOUND_MHEL_1D	//Another ho, or one of your gang banging chums?
-		mobile_audio_labels[4] = SOUND_MHEL_1E	//Chums? Girl you gotta get out more!
-		mobile_audio_labels[5] = SOUND_MHEL_1F	//Well if the option is getting out with you or shooting my own leg off, I’m reaching for the gun!
-		mobile_audio_labels[6] = SOUND_MHEL_1G	//Look, Helena, girl-
-		mobile_audio_labels[7] = SOUND_MHEL_1H	//Don’t you ‘girl’ me! I’m not one of your ghetto friends! In fact, I’m not your friend at all!
-		mobile_audio_labels[8] = SOUND_MHEL_1J	//Goodbye, Carl Johnson!
-		mobile_audio_labels[9] = SOUND_MHEL_1K	//Helena gimme a break! Helena? Shit.
-
-		mobile_speaker[0] = SPEAKER_PLAYER
-		mobile_speaker[1] = SPEAKER_NULL
-		mobile_speaker[2] = SPEAKER_PLAYER
-		mobile_speaker[4] = SPEAKER_PLAYER
-		mobile_speaker[6] = SPEAKER_PLAYER
-		mobile_speaker[9] = SPEAKER_PLAYER
-
-		cell_index_end = 9
-	BREAK 
-
 	CASE BARBARA_MOBILE
 			
 		$mobile_print_labels[0] = &MBARB2A	//Carl? Hi, it’s Barbara. I thought we could hang out some time soon.
@@ -2479,57 +2378,6 @@ ELSE //call_number IS >= COOCHIE_MOBILE
 
 		cell_index_end = 1
 	BREAK
-
-	CASE BARBARA_DUMP
-		//Barbara Schternvart		
-		$mobile_print_labels[0] = &MBARB1A	//Badass Carl Johnson, one-man crime wave and all-round ghetto star!
-		$mobile_print_labels[1] = &MBARB1B	//I knew it! You fucking piece of shit, I knew it! 
-		$mobile_print_labels[2] = &MBARB1C	//Who is this?
-		$mobile_print_labels[3] = &MBARB1D	//It’s Barbara, you asshole! I thought you were a nice guy! 
-		$mobile_print_labels[4] = &MBARB1E	//You said you’d be good for me! 
-		$mobile_print_labels[5] = &MBARB1F	//You realise how hard it is for a divorcee to find a man, ANY man?
-		$mobile_print_labels[6] = &MBARB1G	//Oh shut up, listen to yourself!
-		$mobile_print_labels[7] = &MBARB1H	//What? Listen to MY self? Listen to MY self?
-		$mobile_print_labels[8] = &MBARB1J	//Yeah, always going on about how you is damaged goods and shit!
-		$mobile_print_labels[9] = &MBARB1K	//You try bringing up a kid and holding down a job on your own! 
-		$mobile_print_labels[10] = &MBARB1L	//That bastard tore out my heart! My HEART, Carl!
-		$mobile_print_labels[11] = &MBARB1M	//Bitch, you been heartless from the day you popped out. 
-		$mobile_print_labels[12] = &MBARB1N	//Bet that poor bastard put up with you for years 
-		$mobile_print_labels[13] = &MBARB1O	//before he got the guts, no, THE HELP to escape!
-		$mobile_print_labels[14] = &MBARB1P	//You bastard! YOU BASTARD! I have friends in the force! 
-		$mobile_print_labels[15] = &MBARB1Q	//They’ll hunt you down! You’re going to jail, Carl, do you hear me, JAIL!
-		$mobile_print_labels[16] = &MBARB1R	//Shut the fuck up, bitch!
-
-		mobile_audio_labels[0] = SOUND_MBARB1A	//Badass Carl Johnson, one-man crime wave and all-round ghetto star!
-		mobile_audio_labels[1] = SOUND_MBARB1B	//I knew it! You fucking piece of shit, I knew it! 
-		mobile_audio_labels[2] = SOUND_MBARB1C	//Who is this?
-		mobile_audio_labels[3] = SOUND_MBARB1D	//It’s Barbara, you asshole! I thought you were a nice guy!  
-		mobile_audio_labels[4] = SOUND_MBARB1E	//You said you’d be good for me! 
-		mobile_audio_labels[5] = SOUND_MBARB1F	//You realise how hard it is for a divorcee to find a man, ANY man?
-		mobile_audio_labels[6] = SOUND_MBARB1G	//Oh shut up, listen to yourself!
-		mobile_audio_labels[7] = SOUND_MBARB1H	//What? Listen to MY self? Listen to MY self?
-		mobile_audio_labels[8] = SOUND_MBARB1J	//Yeah, always going on about how you is damaged goods and shit!
-		mobile_audio_labels[9] = SOUND_MBARB1K	//You try bringing up a kid and holding down a job on your own! 
-		mobile_audio_labels[10] = SOUND_MBARB1L	//That bastard tore out my heart! My HEART, Carl!
-		mobile_audio_labels[11] = SOUND_MBARB1M	//Bitch, you been heartless from the day you popped out. 
-		mobile_audio_labels[12] = SOUND_MBARB1N	//Bet that poor bastard put up with you for years 
-		mobile_audio_labels[13] = SOUND_MBARB1O	//before he got the guts, no, THE HELP to escape!
-		mobile_audio_labels[14] = SOUND_MBARB1P	//You bastard! YOU BASTARD! I have friends in the force! 
-		mobile_audio_labels[15] = SOUND_MBARB1Q	//They’ll hunt you down! You’re going to jail, Carl, do you hear me, JAIL!
-		mobile_audio_labels[16] = SOUND_MBARB1R	//Shut the fuck up, bitch!
-
-		mobile_speaker[0] = SPEAKER_PLAYER
-		mobile_speaker[1] = SPEAKER_NULL
-		mobile_speaker[2] = SPEAKER_PLAYER
-		mobile_speaker[6] = SPEAKER_PLAYER
-		mobile_speaker[8] = SPEAKER_PLAYER
-		mobile_speaker[11] = SPEAKER_PLAYER
-		mobile_speaker[12] = SPEAKER_PLAYER
-		mobile_speaker[13] = SPEAKER_PLAYER
-		mobile_speaker[16] = SPEAKER_PLAYER
-
-		cell_index_end = 16
-	BREAK 
 
 	CASE SUZIE_MOBILE
 			
@@ -2612,37 +2460,6 @@ ELSE //call_number IS >= COOCHIE_MOBILE
 		cell_index_end = 1
 	BREAK
 
-	CASE SUZIE_DUMP	
-		//Katie Zhan		
-		$mobile_print_labels[0] = &MZAHN1A	//Hello, Carl Johnson, friend to all ladies!
-		$mobile_print_labels[1] = &MZAHN1B	//So I’ve heard, you piece of shit! 
-		$mobile_print_labels[2] = &MZAHN1C	//Katie? Katie! Hey, doll, I was just about to call you!
-		$mobile_print_labels[3] = &MZAHN1D	//You’re always ‘just about to call’ me you cheap bastard!
-		$mobile_print_labels[4] = &MZAHN1E	//Look, baby, I know I’ve been a dog, but-
-		$mobile_print_labels[5] = &MZAHN1F	//Can it! I’ve given you chance after chance, but I’m not taking any more shit,
-		$mobile_print_labels[6] = &MZAHN1G	//I deserve better than you!
-		$mobile_print_labels[7] = &MZAHN1H	//Katie, sweet baby, you gotta give me one last chance!
-		$mobile_print_labels[8] = &MZAHN1J	//Too late, Carl, you blew it!
-
-		mobile_audio_labels[0] = SOUND_MZAHN1A	//Hello, Carl Johnson, friend to all ladies!
-		mobile_audio_labels[1] = SOUND_MZAHN1B	//So I’ve heard, you piece of shit! 
-		mobile_audio_labels[2] = SOUND_MZAHN1C	//Katie? Katie! Hey, doll, I was just about to call you!
-		mobile_audio_labels[3] = SOUND_MZAHN1D	//You’re always ‘just about to call’ me you cheap bastard!
-		mobile_audio_labels[4] = SOUND_MZAHN1E	//Look, baby, I know I’ve been a dog, but-
-		mobile_audio_labels[5] = SOUND_MZAHN1F	//Can it! I’ve given you chance after chance, but I’m not taking any more shit,
-		mobile_audio_labels[6] = SOUND_MZAHN1G	//I deserve better than you!
-		mobile_audio_labels[7] = SOUND_MZAHN1H	//Katie, sweet baby, you gotta give me one last chance!
-	 	mobile_audio_labels[8] = SOUND_MZAHN1J	//Too late, Carl, you blew it!
-
-		mobile_speaker[0] = SPEAKER_PLAYER
-		mobile_speaker[1] = SPEAKER_NULL
-		mobile_speaker[2] = SPEAKER_PLAYER
-		mobile_speaker[4] = SPEAKER_PLAYER
-		mobile_speaker[7] = SPEAKER_PLAYER
-
-		cell_index_end = 8
-	BREAK 
-
 	CASE MILLIE_MOBILE
 			
 		$mobile_print_labels[0] = &MMILL3A	//Hi, Carl, you want to go out?
@@ -2724,46 +2541,16 @@ ELSE //call_number IS >= COOCHIE_MOBILE
 		cell_index_end = 1
 	BREAK
 
-	CASE MILLIE_DUMP
-		//Millie Perkins	
-		$mobile_print_labels[0] = &MMILL1A	//This better be good!
-		$mobile_print_labels[1] = &MMILL1B	//‘Fraid not, Carl. I don’t want to see you any more. 
-		$mobile_print_labels[2] = &MMILL1C	//What? Why? What I do?
-		$mobile_print_labels[3] = &MMILL1D	//You treat me like shit. You dress like shit. 
-		$mobile_print_labels[4] = &MMILL1E	//You wine and dine like shit.
-		$mobile_print_labels[5] = &MMILL1F	//But... but... well... shit...
-		$mobile_print_labels[6] = &MMILL1G	//It’s unanimous then, Carl Johnson is shit. See you around, Carl!
-		$mobile_print_labels[7] = &MMILL1H	//Do NOT say, “like a doughnut!”
-		$mobile_print_labels[8] = &MMILL1J	//Like a big round shit.
-		$mobile_print_labels[9] = &MMILL1K	//Shit.
-
-
-		mobile_audio_labels[0] = SOUND_MMILL1A	//This better be good!
-		mobile_audio_labels[1] = SOUND_MMILL1B	//‘Fraid not, Carl. I don’t want to see you any more. 
-		mobile_audio_labels[2] = SOUND_MMILL1C	//What? Why? What I do?
-		mobile_audio_labels[3] = SOUND_MMILL1D	//You treat me like shit. You dress like shit. 
-		mobile_audio_labels[4] = SOUND_MMILL1E	//You wine and dine like shit.
-		mobile_audio_labels[5] = SOUND_MMILL1F	//But... but... well... shit...
-		mobile_audio_labels[6] = SOUND_MMILL1G	//It’s unanimous then, Carl Johnson is shit. See you around, Carl!
-		mobile_audio_labels[7] = SOUND_MMILL1H	//Do NOT say, “like a doughnut!”
-		mobile_audio_labels[8] = SOUND_MMILL1J	//Like a big round shit.
-		mobile_audio_labels[9] = SOUND_MMILL1K	//Shit.
-
-		mobile_speaker[0] = SPEAKER_PLAYER
-		mobile_speaker[1] = SPEAKER_NULL
-		mobile_speaker[2] = SPEAKER_PLAYER
-		mobile_speaker[5] = SPEAKER_PLAYER
-		mobile_speaker[7] = SPEAKER_PLAYER
-		mobile_speaker[9] = SPEAKER_PLAYER
-
-		cell_index_end = 9
-	BREAK 
+	DEFAULT
+		GOSUB mobile_girlfriends
 	ENDSWITCH
 ENDIF
 
 RETURN
 
-
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDIN
 
 cell_phone_LA1:
 
@@ -2866,8 +2653,7 @@ cell_phone_LA1_inner:
 						GET_FLOAT_STAT FAT Returnedfat
 						IF Returnedfat < 450.0
 							call_number = SWEET_MOBILE_CALL3
-						ENDIF
-						IF Returnedfat >= 450.0
+						ELSE // >= 450.0
 							call_number = SWEET_MOBILE_CALL4
 						ENDIF
 						GOSUB mobile_rings
@@ -2884,9 +2670,7 @@ cell_phone_LA1_inner:
 								gym_help = 1 // FIXEDGROVE: stops the freeroam version from playing
 
 								DO_FADE 500 FADE_OUT
-						    	WHILE GET_FADING_STATUS
-						    	    WAIT 0
-						    	ENDWHILE 
+								WAIT 500
 
 								IF IS_PLAYER_PLAYING player1
 									SET_PLAYER_CONTROL player1 OFF
@@ -2916,13 +2700,12 @@ cell_phone_LA1_inner:
 								FLASH_HUD_OBJECT -1
 
 								DO_FADE 500 FADE_OUT
-						    	WHILE GET_FADING_STATUS
-						    	    WAIT 0
-						    	ENDWHILE
+								WAIT 500
+								DO_FADE 1000 FADE_IN
 
 								IF IS_PLAYER_PLAYING player1
-									SET_CHAR_COORDINATES_NO_OFFSET scplayer X_temp Y_temp Z_temp // FIXEDGROVE: changed from SET_CHAR_COORDS, since the original coords dont have an offset
 									LOAD_SCENE X_temp Y_temp Z_temp
+									SET_CHAR_COORDINATES_NO_OFFSET scplayer X_temp Y_temp Z_temp // FIXEDGROVE: changed from SET_CHAR_COORDS, since the original coords dont have an offset
 									RESTORE_CAMERA_JUMPCUT
 									SET_PLAYER_CONTROL player1 ON
 								ENDIF
@@ -2937,12 +2720,6 @@ cell_phone_LA1_inner:
 								CHANGE_BLIP_DISPLAY gym_blips[0] BLIP_ONLY
 								ADD_SHORT_RANGE_SPRITE_BLIP_FOR_CONTACT_POINT 1968.6, 2292.1, 16.4 RADAR_SPRITE_GYM gym_blips[1] //GYM3
 								CHANGE_BLIP_DISPLAY gym_blips[1] BLIP_ONLY
-
-							IF main_visible_area = 0
-								WAIT 500
-								DO_FADE 1000 FADE_IN
-							ENDIF
-
 						ENDIF
 						GOSUB mobile_message_cleanup
 						GOTO cell_phone_LA1_inner
@@ -3028,7 +2805,7 @@ cell_phone_LA1_inner:
 	
 GOTO cell_phone_LA1_inner
 
-
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDIN
 
 
 
@@ -3202,7 +2979,11 @@ cell_phone_cat_inner:
 	
 GOTO cell_phone_cat_inner
 	
-
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WAIT 0
 
 cell_phone_sanfran:
 
@@ -3352,14 +3133,10 @@ cell_phone_sanfran_inner:
 						ENDIF
 						IF flag_player_answered_phone = 1	
 							flag_mob_sanfran[3] = 1
-							REMOVE_BLIP trace_contact_blip[0]
-							REMOVE_BLIP trace_contact_blip[1]
-							REMOVE_BLIP trace_contact_blip[2]
-							REMOVE_BLIP trace_contact_blip[3]
-							ADD_SHORT_RANGE_SPRITE_BLIP_FOR_CONTACT_POINT traceX[0] traceY[0] traceZ[0] RADAR_SPRITE_FLAG trace_contact_blip[0]
-							ADD_SHORT_RANGE_SPRITE_BLIP_FOR_CONTACT_POINT traceX[1] traceY[1] traceZ[1] RADAR_SPRITE_FLAG trace_contact_blip[1]
-							ADD_SHORT_RANGE_SPRITE_BLIP_FOR_CONTACT_POINT traceX[2] traceY[2] traceZ[2] RADAR_SPRITE_FLAG trace_contact_blip[2]
-							ADD_SHORT_RANGE_SPRITE_BLIP_FOR_CONTACT_POINT traceX[3] traceY[3] traceZ[3] RADAR_SPRITE_FLAG trace_contact_blip[3]
+							REPEAT 4 i
+							REMOVE_BLIP trace_contact_blip[i]
+							ADD_SHORT_RANGE_SPRITE_BLIP_FOR_CONTACT_POINT traceX[i] traceY[i] traceZ[i] RADAR_SPRITE_FLAG trace_contact_blip[i]
+							ENDREPEAT
 						ENDIF
 						GOSUB mobile_message_cleanup
 						GOTO cell_phone_sanfran_inner
@@ -4188,38 +3965,32 @@ cell_phone_random_inner:
 							// LOAD SHARK REMINDER***************************************************************** 					
 							IF flag_mob_random[10] = 0
 								//PRINT_HELP ( ANSWER )
-								IF loan_shark_reminder = 7
+								SWITCH loan_shark_reminder
+								CASE 7
 									call_number = LOANSHARK_CALL8
-									loan_shark_reminder = 0
-								ENDIF
-								IF loan_shark_reminder = 6
+								BREAK
+								CASE 6
 									call_number = LOANSHARK_CALL7 
-									loan_shark_reminder = 7
-								ENDIF
-								IF loan_shark_reminder = 5
+								BREAK
+								CASE 5
 									call_number = LOANSHARK_CALL6 
-									loan_shark_reminder = 6
-								ENDIF
-								IF loan_shark_reminder = 4
+								BREAK
+								CASE 4
 									call_number = LOANSHARK_CALL5 
-									loan_shark_reminder = 5
-								ENDIF
-								IF loan_shark_reminder = 3
+								BREAK
+								CASE 3
 									call_number = LOANSHARK_CALL4 
-									loan_shark_reminder = 4
-								ENDIF
-								IF loan_shark_reminder = 2
+								BREAK
+								CASE 2
 									call_number = LOANSHARK_CALL3 
-									loan_shark_reminder = 3
-								ENDIF
-								IF loan_shark_reminder = 1
+								BREAK
+								CASE 1
 									call_number = LOANSHARK_CALL2 
-									loan_shark_reminder = 2
-								ENDIF
-								IF loan_shark_reminder = 0
+								BREAK
+								DEFAULT // CASE 0
 									call_number = LOANSHARK_CALL1 
-									loan_shark_reminder = 1
-								ENDIF
+								ENDSWITCH
+								loan_shark_reminder++
 								GOSUB mobile_rings
 								IF flag_player_answered_phone = 1	
 									GOSUB mobile_chat_switch
@@ -4238,38 +4009,32 @@ cell_phone_random_inner:
 							IF flag_mob_random[10] = 1
 								IF flag_mob_random[11] = 0
 									//PRINT_HELP ( ANSWER )
-									IF loan_shark_hitmen = 7
+									SWITCH loan_shark_hitmen
+									CASE 7
 										call_number = LOANSHARK_CALL16 
-										loan_shark_hitmen = 0
-									ENDIF
-									IF loan_shark_hitmen = 6
+									BREAK
+									CASE 6
 										call_number = LOANSHARK_CALL15 
-										loan_shark_hitmen = 7
-									ENDIF
-									IF loan_shark_hitmen = 5
+									BREAK
+									CASE 5
 										call_number = LOANSHARK_CALL14 
-										loan_shark_hitmen = 6
-									ENDIF
-									IF loan_shark_hitmen = 4
+									BREAK
+									CASE 4
 										call_number = LOANSHARK_CALL13 
-										loan_shark_hitmen = 5
-									ENDIF
-									IF loan_shark_hitmen = 3
+									BREAK
+									CASE 3
 										call_number = LOANSHARK_CALL12 
-										loan_shark_hitmen = 4
-									ENDIF
-									IF loan_shark_hitmen = 2
+									BREAK
+									CASE 2
 										call_number = LOANSHARK_CALL11 
-										loan_shark_hitmen = 3
-									ENDIF
-									IF loan_shark_hitmen = 1
+									BREAK
+									CASE 1
 										call_number = LOANSHARK_CALL10 
-										loan_shark_hitmen = 2
-									ENDIF
-									IF loan_shark_hitmen = 0
+									BREAK
+									DEFAULT // CASE 0
 										call_number = LOANSHARK_CALL9
-										loan_shark_hitmen = 1
-									ENDIF
+									ENDSWITCH
+									loan_shark_hitmen++
 									GOSUB mobile_rings
 									IF flag_player_answered_phone = 1	
 										GOSUB mobile_chat_switch
@@ -4302,6 +4067,11 @@ cell_phone_random_inner:
 	ENDIF	
 	
 GOTO cell_phone_random_inner
+
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
 
 
 // ********************** GIRLFRIENDS ONE SHOT CALL
@@ -4781,6 +4551,228 @@ load_and_play_mobile_calls:
 	CLEAR_PRINTS
 
 
+RETURN
+
+mobile_girlfriends:
+	SWITCH call_number_gf_variation // FIXEDGROVE: was call_number
+	CASE COOCHIE_DUMP
+		//Denise Robinson
+		$mobile_print_labels[0] = &MDEN_1A	//Yo.
+		$mobile_print_labels[1] = &MDEN_1B	//Chickenhead asshole! 
+		$mobile_print_labels[2] = &MDEN_1C	//What? Denise?
+		$mobile_print_labels[3] = &MDEN_1D	//Don’t even think about sweet-talking me, you no good crack pusher!
+		$mobile_print_labels[4] = &MDEN_1E	//What? What you on about, girl?
+		$mobile_print_labels[5] = &MDEN_1F	//I’d heard the rumours about you Grove Street cluckers, about Big Smoke an’all,
+		$mobile_print_labels[6] = &MDEN_1G	//but I thought I’ll give that boy a chance.
+		$mobile_print_labels[7] = &MDEN_1H	//But all my friends were right.
+		$mobile_print_labels[8] = &MDEN_1J	//Only some base-pushing asshole would treat a girl like this!
+		$mobile_print_labels[9] = &MDEN_1K	//Now wait a minute!
+		$mobile_print_labels[10] = &MDEN_1L	//Can it, Carl. We’re over, finished.
+
+		mobile_audio_labels[0] = SOUND_MDEN_1A	//Yo.
+		mobile_audio_labels[1] = SOUND_MDEN_1B	//Chickenhead asshole! 
+		mobile_audio_labels[2] = SOUND_MDEN_1C	//What? Denise?
+		mobile_audio_labels[3] = SOUND_MDEN_1D	//Don’t even think about sweet-talking me, you no good crack pusher!
+		mobile_audio_labels[4] = SOUND_MDEN_1E	//What? What you on about, girl?
+		mobile_audio_labels[5] = SOUND_MDEN_1F	//I’d heard the rumours about you Grove Street cluckers, about Big Smoke an’all,
+		mobile_audio_labels[6] = SOUND_MDEN_1G	//but I thought I’ll give that boy a chance.
+		mobile_audio_labels[7] = SOUND_MDEN_1H	//But all my friends were right.
+		mobile_audio_labels[8] = SOUND_MDEN_1J	//Only some base-pushing asshole would treat a girl like this!
+		mobile_audio_labels[9] = SOUND_MDEN_1K	//Now wait a minute!
+		mobile_audio_labels[10] = SOUND_MDEN_1L	//Can it, Carl. We’re over, finished.	 
+
+		mobile_speaker[0] = SPEAKER_PLAYER
+		mobile_speaker[1] = SPEAKER_NULL
+		mobile_speaker[2] = SPEAKER_PLAYER
+		mobile_speaker[4] = SPEAKER_PLAYER
+		mobile_speaker[9] = SPEAKER_PLAYER
+
+		cell_index_end = 10
+	BREAK 
+
+	CASE MICHELLE_DUMP
+		//Michelle Cannes		
+		$mobile_print_labels[0] = &MMICH1A	//Johnson by name, Johnson by nature!
+		$mobile_print_labels[1] = &MMICH1B	//You got that right, dick-for-brains! 
+		$mobile_print_labels[2] = &MMICH1C	//Hey, Michelle, what’s up, baby?
+		$mobile_print_labels[3] = &MMICH1D	//You don’t know? Carl, you are a walking passion killer! 
+		$mobile_print_labels[4] = &MMICH1E	//You haven’t one clue what a woman wants or how a lady likes to be treated!
+		$mobile_print_labels[5] = &MMICH1F	//C’mon, Michelle, I’m a fool for you, girl!
+		$mobile_print_labels[6] = &MMICH1G	//Fool’s the word, alright, pig-headed asshole fool!
+		$mobile_print_labels[7] = &MMICH1H	//We’re over, ok? Don’t bother coming ‘round any more!
+		$mobile_print_labels[8] = &MMICH1J	//Michelle, baby... Michelle?
+
+		mobile_audio_labels[0] = SOUND_MMICH1A	//Johnson by name, Johnson by nature!
+		mobile_audio_labels[1] = SOUND_MMICH1B	//You got that right, dick-for-brains!  
+		mobile_audio_labels[2] = SOUND_MMICH1C	//Hey, Michelle, what’s up, baby?
+		mobile_audio_labels[3] = SOUND_MMICH1D	//You don’t know? Carl, you are a walking passion killer! 
+		mobile_audio_labels[4] = SOUND_MMICH1E	//You haven’t one clue what a woman wants or how a lady likes to be treated!
+		mobile_audio_labels[5] = SOUND_MMICH1F	//C’mon, Michelle, I’m a fool for you, girl!
+		mobile_audio_labels[6] = SOUND_MMICH1G	//Fool’s the word, alright, pig-headed asshole fool!
+		mobile_audio_labels[7] = SOUND_MMICH1H	//We’re over, ok? Don’t bother coming ‘round any more!
+		mobile_audio_labels[8] = SOUND_MMICH1J	//Michelle, baby... Michelle?
+
+		mobile_speaker[0] = SPEAKER_PLAYER
+		mobile_speaker[1] = SPEAKER_NULL
+		mobile_speaker[2] = SPEAKER_PLAYER
+		mobile_speaker[5] = SPEAKER_PLAYER
+		mobile_speaker[8] = SPEAKER_PLAYER
+
+		cell_index_end = 8
+	BREAK 
+
+	CASE KYLIE_DUMP
+		//Helena Wankstein		
+		$mobile_print_labels[0] = &MHEL_1A	//Yo, Johnson’s the name and loving’s my game!
+		$mobile_print_labels[1] = &MHEL_1B	//You bastard waste of space!
+		$mobile_print_labels[2] = &MHEL_1C	//Helena? Whoa, now, I thought you was someone else!
+		$mobile_print_labels[3] = &MHEL_1D	//Another ho, or one of your gang banging chums?
+		$mobile_print_labels[4] = &MHEL_1E	//Chums? Girl you gotta get out more!
+		$mobile_print_labels[5] = &MHEL_1F	//Well if the option is getting out with you or shooting my own leg off, I’m reaching for the gun!
+		$mobile_print_labels[6] = &MHEL_1G	//Look, Helena, girl-
+		$mobile_print_labels[7] = &MHEL_1H	//Don’t you ‘girl’ me! I’m not one of your ghetto friends! In fact, I’m not your friend at all!
+		$mobile_print_labels[8] = &MHEL_1J	//Goodbye, Carl Johnson!
+		$mobile_print_labels[9] = &MHEL_1K	//Helena gimme a break! Helena? Shit.
+
+		mobile_audio_labels[0] = SOUND_MHEL_1A	//Yo, Johnson’s the name and loving’s my game!
+		mobile_audio_labels[1] = SOUND_MHEL_1B	//You bastard waste of space! 
+		mobile_audio_labels[2] = SOUND_MHEL_1C	//Helena? Whoa, now, I thought you was someone else!
+		mobile_audio_labels[3] = SOUND_MHEL_1D	//Another ho, or one of your gang banging chums?
+		mobile_audio_labels[4] = SOUND_MHEL_1E	//Chums? Girl you gotta get out more!
+		mobile_audio_labels[5] = SOUND_MHEL_1F	//Well if the option is getting out with you or shooting my own leg off, I’m reaching for the gun!
+		mobile_audio_labels[6] = SOUND_MHEL_1G	//Look, Helena, girl-
+		mobile_audio_labels[7] = SOUND_MHEL_1H	//Don’t you ‘girl’ me! I’m not one of your ghetto friends! In fact, I’m not your friend at all!
+		mobile_audio_labels[8] = SOUND_MHEL_1J	//Goodbye, Carl Johnson!
+		mobile_audio_labels[9] = SOUND_MHEL_1K	//Helena gimme a break! Helena? Shit.
+
+		mobile_speaker[0] = SPEAKER_PLAYER
+		mobile_speaker[1] = SPEAKER_NULL
+		mobile_speaker[2] = SPEAKER_PLAYER
+		mobile_speaker[4] = SPEAKER_PLAYER
+		mobile_speaker[6] = SPEAKER_PLAYER
+		mobile_speaker[9] = SPEAKER_PLAYER
+
+		cell_index_end = 9
+	BREAK 
+
+	CASE BARBARA_DUMP
+		//Barbara Schternvart		
+		$mobile_print_labels[0] = &MBARB1A	//Badass Carl Johnson, one-man crime wave and all-round ghetto star!
+		$mobile_print_labels[1] = &MBARB1B	//I knew it! You fucking piece of shit, I knew it! 
+		$mobile_print_labels[2] = &MBARB1C	//Who is this?
+		$mobile_print_labels[3] = &MBARB1D	//It’s Barbara, you asshole! I thought you were a nice guy! 
+		$mobile_print_labels[4] = &MBARB1E	//You said you’d be good for me! 
+		$mobile_print_labels[5] = &MBARB1F	//You realise how hard it is for a divorcee to find a man, ANY man?
+		$mobile_print_labels[6] = &MBARB1G	//Oh shut up, listen to yourself!
+		$mobile_print_labels[7] = &MBARB1H	//What? Listen to MY self? Listen to MY self?
+		$mobile_print_labels[8] = &MBARB1J	//Yeah, always going on about how you is damaged goods and shit!
+		$mobile_print_labels[9] = &MBARB1K	//You try bringing up a kid and holding down a job on your own! 
+		$mobile_print_labels[10] = &MBARB1L	//That bastard tore out my heart! My HEART, Carl!
+		$mobile_print_labels[11] = &MBARB1M	//Bitch, you been heartless from the day you popped out. 
+		$mobile_print_labels[12] = &MBARB1N	//Bet that poor bastard put up with you for years 
+		$mobile_print_labels[13] = &MBARB1O	//before he got the guts, no, THE HELP to escape!
+		$mobile_print_labels[14] = &MBARB1P	//You bastard! YOU BASTARD! I have friends in the force! 
+		$mobile_print_labels[15] = &MBARB1Q	//They’ll hunt you down! You’re going to jail, Carl, do you hear me, JAIL!
+		$mobile_print_labels[16] = &MBARB1R	//Shut the fuck up, bitch!
+
+		mobile_audio_labels[0] = SOUND_MBARB1A	//Badass Carl Johnson, one-man crime wave and all-round ghetto star!
+		mobile_audio_labels[1] = SOUND_MBARB1B	//I knew it! You fucking piece of shit, I knew it! 
+		mobile_audio_labels[2] = SOUND_MBARB1C	//Who is this?
+		mobile_audio_labels[3] = SOUND_MBARB1D	//It’s Barbara, you asshole! I thought you were a nice guy!  
+		mobile_audio_labels[4] = SOUND_MBARB1E	//You said you’d be good for me! 
+		mobile_audio_labels[5] = SOUND_MBARB1F	//You realise how hard it is for a divorcee to find a man, ANY man?
+		mobile_audio_labels[6] = SOUND_MBARB1G	//Oh shut up, listen to yourself!
+		mobile_audio_labels[7] = SOUND_MBARB1H	//What? Listen to MY self? Listen to MY self?
+		mobile_audio_labels[8] = SOUND_MBARB1J	//Yeah, always going on about how you is damaged goods and shit!
+		mobile_audio_labels[9] = SOUND_MBARB1K	//You try bringing up a kid and holding down a job on your own! 
+		mobile_audio_labels[10] = SOUND_MBARB1L	//That bastard tore out my heart! My HEART, Carl!
+		mobile_audio_labels[11] = SOUND_MBARB1M	//Bitch, you been heartless from the day you popped out. 
+		mobile_audio_labels[12] = SOUND_MBARB1N	//Bet that poor bastard put up with you for years 
+		mobile_audio_labels[13] = SOUND_MBARB1O	//before he got the guts, no, THE HELP to escape!
+		mobile_audio_labels[14] = SOUND_MBARB1P	//You bastard! YOU BASTARD! I have friends in the force! 
+		mobile_audio_labels[15] = SOUND_MBARB1Q	//They’ll hunt you down! You’re going to jail, Carl, do you hear me, JAIL!
+		mobile_audio_labels[16] = SOUND_MBARB1R	//Shut the fuck up, bitch!
+
+		mobile_speaker[0] = SPEAKER_PLAYER
+		mobile_speaker[1] = SPEAKER_NULL
+		mobile_speaker[2] = SPEAKER_PLAYER
+		mobile_speaker[6] = SPEAKER_PLAYER
+		mobile_speaker[8] = SPEAKER_PLAYER
+		mobile_speaker[11] = SPEAKER_PLAYER
+		mobile_speaker[12] = SPEAKER_PLAYER
+		mobile_speaker[13] = SPEAKER_PLAYER
+		mobile_speaker[16] = SPEAKER_PLAYER
+
+		cell_index_end = 16
+	BREAK 
+
+	CASE SUZIE_DUMP	
+		//Katie Zhan		
+		$mobile_print_labels[0] = &MZAHN1A	//Hello, Carl Johnson, friend to all ladies!
+		$mobile_print_labels[1] = &MZAHN1B	//So I’ve heard, you piece of shit! 
+		$mobile_print_labels[2] = &MZAHN1C	//Katie? Katie! Hey, doll, I was just about to call you!
+		$mobile_print_labels[3] = &MZAHN1D	//You’re always ‘just about to call’ me you cheap bastard!
+		$mobile_print_labels[4] = &MZAHN1E	//Look, baby, I know I’ve been a dog, but-
+		$mobile_print_labels[5] = &MZAHN1F	//Can it! I’ve given you chance after chance, but I’m not taking any more shit,
+		$mobile_print_labels[6] = &MZAHN1G	//I deserve better than you!
+		$mobile_print_labels[7] = &MZAHN1H	//Katie, sweet baby, you gotta give me one last chance!
+		$mobile_print_labels[8] = &MZAHN1J	//Too late, Carl, you blew it!
+
+		mobile_audio_labels[0] = SOUND_MZAHN1A	//Hello, Carl Johnson, friend to all ladies!
+		mobile_audio_labels[1] = SOUND_MZAHN1B	//So I’ve heard, you piece of shit! 
+		mobile_audio_labels[2] = SOUND_MZAHN1C	//Katie? Katie! Hey, doll, I was just about to call you!
+		mobile_audio_labels[3] = SOUND_MZAHN1D	//You’re always ‘just about to call’ me you cheap bastard!
+		mobile_audio_labels[4] = SOUND_MZAHN1E	//Look, baby, I know I’ve been a dog, but-
+		mobile_audio_labels[5] = SOUND_MZAHN1F	//Can it! I’ve given you chance after chance, but I’m not taking any more shit,
+		mobile_audio_labels[6] = SOUND_MZAHN1G	//I deserve better than you!
+		mobile_audio_labels[7] = SOUND_MZAHN1H	//Katie, sweet baby, you gotta give me one last chance!
+	 	mobile_audio_labels[8] = SOUND_MZAHN1J	//Too late, Carl, you blew it!
+
+		mobile_speaker[0] = SPEAKER_PLAYER
+		mobile_speaker[1] = SPEAKER_NULL
+		mobile_speaker[2] = SPEAKER_PLAYER
+		mobile_speaker[4] = SPEAKER_PLAYER
+		mobile_speaker[7] = SPEAKER_PLAYER
+
+		cell_index_end = 8
+	BREAK 
+
+	CASE MILLIE_DUMP
+		//Millie Perkins	
+		$mobile_print_labels[0] = &MMILL1A	//This better be good!
+		$mobile_print_labels[1] = &MMILL1B	//‘Fraid not, Carl. I don’t want to see you any more. 
+		$mobile_print_labels[2] = &MMILL1C	//What? Why? What I do?
+		$mobile_print_labels[3] = &MMILL1D	//You treat me like shit. You dress like shit. 
+		$mobile_print_labels[4] = &MMILL1E	//You wine and dine like shit.
+		$mobile_print_labels[5] = &MMILL1F	//But... but... well... shit...
+		$mobile_print_labels[6] = &MMILL1G	//It’s unanimous then, Carl Johnson is shit. See you around, Carl!
+		$mobile_print_labels[7] = &MMILL1H	//Do NOT say, “like a doughnut!”
+		$mobile_print_labels[8] = &MMILL1J	//Like a big round shit.
+		$mobile_print_labels[9] = &MMILL1K	//Shit.
+
+
+		mobile_audio_labels[0] = SOUND_MMILL1A	//This better be good!
+		mobile_audio_labels[1] = SOUND_MMILL1B	//‘Fraid not, Carl. I don’t want to see you any more. 
+		mobile_audio_labels[2] = SOUND_MMILL1C	//What? Why? What I do?
+		mobile_audio_labels[3] = SOUND_MMILL1D	//You treat me like shit. You dress like shit. 
+		mobile_audio_labels[4] = SOUND_MMILL1E	//You wine and dine like shit.
+		mobile_audio_labels[5] = SOUND_MMILL1F	//But... but... well... shit...
+		mobile_audio_labels[6] = SOUND_MMILL1G	//It’s unanimous then, Carl Johnson is shit. See you around, Carl!
+		mobile_audio_labels[7] = SOUND_MMILL1H	//Do NOT say, “like a doughnut!”
+		mobile_audio_labels[8] = SOUND_MMILL1J	//Like a big round shit.
+		mobile_audio_labels[9] = SOUND_MMILL1K	//Shit.
+
+		mobile_speaker[0] = SPEAKER_PLAYER
+		mobile_speaker[1] = SPEAKER_NULL
+		mobile_speaker[2] = SPEAKER_PLAYER
+		mobile_speaker[5] = SPEAKER_PLAYER
+		mobile_speaker[7] = SPEAKER_PLAYER
+		mobile_speaker[9] = SPEAKER_PLAYER
+
+		cell_index_end = 9
+	BREAK 
+
+	ENDSWITCH
 RETURN
 
 }

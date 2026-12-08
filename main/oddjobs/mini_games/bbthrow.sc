@@ -343,5 +343,7 @@ bbthrow_get_random_velocity:
 	z3 *= temp_float
 
 RETURN
+
+WRITE_DEBUG PADDINGXPADDINGXP
 	
 }

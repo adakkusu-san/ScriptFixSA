@@ -19,11 +19,11 @@ Int_Manager:
 	//--- LOCALS
 	LVAR_INT iState iStreamedScriptInstances iAmbienceHasTerminated
 
-	iGlobalPedPanicDM = -1
-	GOTO IntMan_Fudge //IF iGlobalPedPanicDM = 9999	//	fudge to fool the excellent compiler
+	GOTO Int_Manager_Skip	//	fudge to fool the excellent compiler
 		COPY_CHAR_DECISION_MAKER  DM_PED_INDOORS iGlobalPedPanicDM
 		COPY_CHAR_DECISION_MAKER  DM_PED_INDOORS iGlobalShopkeeperDM		
-	IntMan_Fudge: //ENDIF
+		WRITE_DEBUG PADDINGXPADDINGXPAD
+	Int_Manager_Skip:
 
 	//---MAIN LOOP---
 Int_Manager_Main_Loop:
@@ -113,20 +113,11 @@ Int_Manager_ENTRY:
 			IF $txtEntryExit = &TRICAS
 			OR $txtEntryExit = &MAFCAS
 			OR $txtEntryExit = &CASINO2
-				GET_NUMBER_OF_INSTANCES_OF_STREAMED_SCRIPT Bar_Staff.sc iStreamedScriptInstances
-				IF iStreamedScriptInstances = 0
-					STREAM_SCRIPT Bar_Staff.sc
-				ENDIF
+				GOSUB Int_Manager_Check_Staff
 
-				GET_NUMBER_OF_INSTANCES_OF_STREAMED_SCRIPT Bouncer.sc iStreamedScriptInstances
-				IF iStreamedScriptInstances = 0
-					STREAM_SCRIPT Bouncer.sc
-				ENDIF
+				GOSUB Int_Manager_Check_Bouncer
 
-				GET_NUMBER_OF_INSTANCES_OF_STREAMED_SCRIPT Customer_Panic.sc iStreamedScriptInstances
-				IF iStreamedScriptInstances = 0
-					STREAM_SCRIPT Customer_Panic.sc
-				ENDIF
+				GOSUB Int_Manager_Check_Panic
 
 				GET_NUMBER_OF_INSTANCES_OF_STREAMED_SCRIPT casino_ambience.sc iStreamedScriptInstances
 				IF iStreamedScriptInstances = 0
@@ -173,15 +164,9 @@ Int_Manager_ENTRY:
 			IF $txtEntryExit = &BAR1
 			OR $txtEntryExit = &BAR2
 			OR $txtEntryExit = &UFOBAR
-				GET_NUMBER_OF_INSTANCES_OF_STREAMED_SCRIPT Bar_Staff.sc iStreamedScriptInstances
-				IF iStreamedScriptInstances = 0
-					STREAM_SCRIPT Bar_Staff.sc
-				ENDIF
+				GOSUB Int_Manager_Check_Staff
 
-				GET_NUMBER_OF_INSTANCES_OF_STREAMED_SCRIPT Customer_Panic.sc iStreamedScriptInstances
-				IF iStreamedScriptInstances = 0
-					STREAM_SCRIPT Customer_Panic.sc
-				ENDIF
+				GOSUB Int_Manager_Check_Panic
 
 				GET_NUMBER_OF_INSTANCES_OF_STREAMED_SCRIPT bar_ambience.sc iStreamedScriptInstances
 				IF iStreamedScriptInstances = 0
@@ -222,10 +207,7 @@ Int_Manager_ENTRY:
 					STREAM_SCRIPT OTB_Staff.sc
 				ENDIF
 
-				GET_NUMBER_OF_INSTANCES_OF_STREAMED_SCRIPT Customer_Panic.sc iStreamedScriptInstances
-				IF iStreamedScriptInstances = 0
-					STREAM_SCRIPT Customer_Panic.sc
-				ENDIF
+				GOSUB Int_Manager_Check_Panic
 
 				GET_NUMBER_OF_INSTANCES_OF_STREAMED_SCRIPT OTB_ambience.sc iStreamedScriptInstances
 				IF iStreamedScriptInstances = 0
@@ -255,20 +237,11 @@ Int_Manager_ENTRY:
 			//--- STRIP CLUB
 			IF $txtEntryExit = &LASTRIP
 			OR $txtEntryExit = &STRIP2
-				GET_NUMBER_OF_INSTANCES_OF_STREAMED_SCRIPT Bar_Staff.sc iStreamedScriptInstances
-				IF iStreamedScriptInstances = 0
-					STREAM_SCRIPT Bar_Staff.sc
-				ENDIF
+				GOSUB Int_Manager_Check_Staff
 
-				GET_NUMBER_OF_INSTANCES_OF_STREAMED_SCRIPT Bouncer.sc iStreamedScriptInstances
-				IF iStreamedScriptInstances = 0
-					STREAM_SCRIPT Bouncer.sc
-				ENDIF
+				GOSUB Int_Manager_Check_Bouncer
 
-				GET_NUMBER_OF_INSTANCES_OF_STREAMED_SCRIPT Customer_Panic.sc iStreamedScriptInstances
-				IF iStreamedScriptInstances = 0
-					STREAM_SCRIPT Customer_Panic.sc
-				ENDIF
+				GOSUB Int_Manager_Check_Panic
 
 				GET_NUMBER_OF_INSTANCES_OF_STREAMED_SCRIPT Strip_ambience.sc iStreamedScriptInstances
 				IF iStreamedScriptInstances = 0
@@ -344,10 +317,7 @@ Int_Manager_ENTRY:
 					STREAM_SCRIPT ShopKeeper.sc
 				ENDIF
 
-				GET_NUMBER_OF_INSTANCES_OF_STREAMED_SCRIPT Customer_Panic.sc iStreamedScriptInstances
-				IF iStreamedScriptInstances = 0
-					STREAM_SCRIPT Customer_Panic.sc
-				ENDIF
+				GOSUB Int_Manager_Check_Panic
 				
 				REQUEST_ANIMATION FOOD
 				REQUEST_ANIMATION INT_SHOP
@@ -439,10 +409,7 @@ Int_Manager_ENTRY:
 					STREAM_SCRIPT Zero_ambience.sc
 				ENDIF
 
-				GET_NUMBER_OF_INSTANCES_OF_STREAMED_SCRIPT Customer_Panic.sc iStreamedScriptInstances
-				IF iStreamedScriptInstances = 0
-					STREAM_SCRIPT Customer_Panic.sc
-				ENDIF
+				GOSUB Int_Manager_Check_Panic
 
 				REQUEST_MODEL WMYCLOT
 
@@ -513,6 +480,28 @@ Int_Manager_ENTRY:
 		ENDIF
 	ENDIF
 RETURN
+
+Int_Manager_Check_Staff:
+	GET_NUMBER_OF_INSTANCES_OF_STREAMED_SCRIPT Bar_Staff.sc iStreamedScriptInstances
+	IF iStreamedScriptInstances = 0
+		STREAM_SCRIPT Bar_Staff.sc
+	ENDIF
+RETURN
+
+Int_Manager_Check_Bouncer:
+	GET_NUMBER_OF_INSTANCES_OF_STREAMED_SCRIPT Bouncer.sc iStreamedScriptInstances
+	IF iStreamedScriptInstances = 0
+		STREAM_SCRIPT Bouncer.sc
+	ENDIF
+RETURN
+
+Int_Manager_Check_Panic:
+	GET_NUMBER_OF_INSTANCES_OF_STREAMED_SCRIPT Customer_Panic.sc iStreamedScriptInstances
+	IF iStreamedScriptInstances = 0
+		STREAM_SCRIPT Customer_Panic.sc
+	ENDIF
+RETURN
+
 /********************************************
 					EXIT
 ********************************************/
@@ -613,4 +602,9 @@ Int_Manager_MarkStuffNoLongerNeeded:
 	iGlobalPedPanicDM = -1
 	iGlobalShopkeeperDM = -1					
 RETURN
+
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDIN
+
 }

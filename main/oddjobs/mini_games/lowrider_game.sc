@@ -123,12 +123,9 @@ lowr_speech_counter = 1
 
 // fake creates
 GOTO lowrider_game_fool_compiler // FIXEDGROVE: replaced impossible check with a GOTO
-	CREATE_CAR PONY 0.0 0.0 0.0 pcar
-	CREATE_CAR PONY 0.0 0.0 0.0 ocar
-	CREATE_CHAR PEDTYPE_CIVMALE MALE01 0.0 0.0 0.0 bounce_girl
-	WAIT 0
-	WAIT 0
-	WAIT 0
+	CREATE_CAR PONY x y z pcar
+	CREATE_CAR PONY x y z ocar
+	CREATE_CHAR PEDTYPE_CIVMALE MALE01 x y z bounce_girl
 lowrider_game_fool_compiler:
 
 // check input is valid
@@ -206,10 +203,9 @@ WAIT 0
 			ENDIF
 			// give girl initial sequence
 			OPEN_SEQUENCE_TASK lowrider_sequence
+				REPEAT 4 i
 				TASK_PLAY_ANIM_NON_INTERRUPTABLE -1 lrgirl_idleloop  LOWRIDER 4.0 FALSE FALSE FALSE FALSE -1
-				TASK_PLAY_ANIM_NON_INTERRUPTABLE -1 lrgirl_idleloop  LOWRIDER 4.0 FALSE FALSE FALSE FALSE -1
-				TASK_PLAY_ANIM_NON_INTERRUPTABLE -1 lrgirl_idleloop  LOWRIDER 4.0 FALSE FALSE FALSE FALSE -1
-				TASK_PLAY_ANIM_NON_INTERRUPTABLE -1 lrgirl_idleloop  LOWRIDER 4.0 FALSE FALSE FALSE FALSE -1
+				ENDREPEAT
 				TASK_PLAY_ANIM_NON_INTERRUPTABLE -1 lrgirl_hurry LOWRIDER 4.0 FALSE FALSE FALSE FALSE -1
 				TASK_PLAY_ANIM_NON_INTERRUPTABLE -1 lrgirl_hair  LOWRIDER 4.0 FALSE FALSE FALSE FALSE -1
 				TASK_PLAY_ANIM_NON_INTERRUPTABLE -1 lrgirl_idleloop  LOWRIDER 4.0 FALSE FALSE FALSE FALSE -1
@@ -705,33 +701,7 @@ WAIT 0
 
 							temp_int = 0
 							temp_float = 1.0
-							IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_idle_to_l0
-								GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_idle_to_l0 temp_float
-							ENDIF
-							IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_l12_to_l0
-								GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_l12_to_l0 temp_float
-							ENDIF
-							IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_l345_to_l1
-								GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_l345_to_l1 temp_float
-							ENDIF
-							IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_l0_to_l1
-								GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_l0_to_l1 temp_float
-							ENDIF
-							IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_l1_to_l2
-								GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_l1_to_l2 temp_float
-							ENDIF
-							IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_l2_to_l3
-								GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_l2_to_l3 temp_float
-							ENDIF
-							IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_l3_to_l4
-								GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_l3_to_l4 temp_float
-							ENDIF
-							IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_l4_to_l5
-								GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_l4_to_l5 temp_float
-							ENDIF
-							IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_bdbnce
-								GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_bdbnce temp_float
-							ENDIF
+							GOSUB lowrider_get_char_current_anim_time_half
 							IF temp_float < 0.9
 								temp_int = 1
 							ENDIF
@@ -811,51 +781,7 @@ WAIT 0
 						// if char is not playing certain anims then do the sequence task
 						temp_int = 0
 						temp_float = 1.0
-						IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_bdbnce
-							GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_bdbnce temp_float
-						ENDIF
-						IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_idle_to_l0
-							GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_idle_to_l0 temp_float
-						ENDIF
-						IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_l12_to_l0
-							GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_l12_to_l0 temp_float
-						ENDIF
-						IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_l345_to_l1
-							GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_l345_to_l1 temp_float
-						ENDIF
-						IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_l0_bnce
-							GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_l0_bnce temp_float
-						ENDIF
-						IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_l0_to_l1
-							GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_l0_to_l1 temp_float
-						ENDIF
-						IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_l1_to_l2
-							GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_l1_to_l2 temp_float
-						ENDIF
-						IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_l2_to_l3
-							GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_l2_to_l3 temp_float
-						ENDIF
-						IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_l3_to_l4
-							GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_l3_to_l4 temp_float
-						ENDIF
-						IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_l4_to_l5
-							GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_l4_to_l5 temp_float
-						ENDIF
-						IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_l1_bnce
-							GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_l1_bnce temp_float
-						ENDIF
-						IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_l2_bnce
-							GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_l2_bnce temp_float
-						ENDIF
-						IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_l3_bnce
-							GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_l3_bnce temp_float
-						ENDIF
-						IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_l4_bnce
-							GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_l4_bnce temp_float
-						ENDIF
-						IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_l5_bnce
-							GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_l5_bnce temp_float
-						ENDIF
+						GOSUB lowrider_get_char_current_anim_time
 						IF temp_float < 0.9
 							temp_int = 1 
 						ENDIF
@@ -926,133 +852,191 @@ WAIT 0
 
 GOTO lowrider_game_loop
 
+lowrider_get_char_current_anim_time_half:
+	IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_idle_to_l0
+		GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_idle_to_l0 temp_float
+	ENDIF
+	IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_l12_to_l0
+		GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_l12_to_l0 temp_float
+	ENDIF
+	IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_l345_to_l1
+		GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_l345_to_l1 temp_float
+	ENDIF
+	IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_l0_to_l1
+		GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_l0_to_l1 temp_float
+	ENDIF
+	IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_l1_to_l2
+		GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_l1_to_l2 temp_float
+	ENDIF
+	IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_l2_to_l3
+		GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_l2_to_l3 temp_float
+	ENDIF
+	IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_l3_to_l4
+		GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_l3_to_l4 temp_float
+	ENDIF
+	IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_l4_to_l5
+		GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_l4_to_l5 temp_float
+	ENDIF
+	IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_bdbnce
+		GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_bdbnce temp_float
+	ENDIF
+RETURN
+
+lowrider_get_char_current_anim_time:
+GOSUB lowrider_get_char_current_anim_time_half
+	IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_l0_bnce
+		GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_l0_bnce temp_float
+	ENDIF
+	IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_l1_bnce
+		GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_l1_bnce temp_float
+	ENDIF
+	IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_l2_bnce
+		GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_l2_bnce temp_float
+	ENDIF
+	IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_l3_bnce
+		GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_l3_bnce temp_float
+	ENDIF
+	IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_l4_bnce
+		GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_l4_bnce temp_float
+	ENDIF
+	IF IS_CHAR_PLAYING_ANIM bounce_girl lrgirl_l5_bnce
+		GET_CHAR_ANIM_CURRENT_TIME bounce_girl lrgirl_l5_bnce temp_float
+	ENDIF
+RETURN
+
 update_lowrider_opposition_score:
 
 	GENERATE_RANDOM_INT_IN_RANGE 0 10 temp_int
 
-	IF lowrider_opposition_skill = 0
-	OR lowrider_opposition_skill = 1
-
-		SWITCH temp_int
-			CASE 0
-			CASE 1
-				lowrider_oscore += LOWRIDER_BAD_SCORE
-			BREAK
-			CASE 2
-			CASE 3	
-			CASE 4
-			CASE 5
-				lowrider_oscore += LOWRIDER_OK_SCORE	
-			BREAK
-			CASE 6
-			CASE 7
-			CASE 8
-				lowrider_oscore += LOWRIDER_GOOD_SCORE	
-			BREAK
-			CASE 9
-				lowrider_oscore += LOWRIDER_PERFECT_SCORE
-			BREAK 
-		ENDSWITCH
-	
-	ELSE
-
-		IF lowrider_opposition_skill = 2
-			SWITCH temp_int
-				CASE 0
-					lowrider_oscore += LOWRIDER_BAD_SCORE
-				BREAK
-				CASE 1
-				CASE 2
-				CASE 3	
-				CASE 4
-					lowrider_oscore += LOWRIDER_OK_SCORE
-				BREAK	
-				CASE 5
-				CASE 6
-				CASE 7
-					lowrider_oscore += LOWRIDER_GOOD_SCORE
-				BREAK	
-				CASE 8
-				CASE 9
-					lowrider_oscore += LOWRIDER_PERFECT_SCORE
-				BREAK 
-			ENDSWITCH
-		ELSE
-			IF lowrider_opposition_skill = 3
-				SWITCH temp_int
-					CASE 0
-						lowrider_oscore += LOWRIDER_BAD_SCORE
-					BREAK
-					CASE 1
-					CASE 2
-					CASE 3	
-						lowrider_oscore += LOWRIDER_OK_SCORE
-					BREAK	
-					CASE 4
-					CASE 5
-					CASE 6
-						lowrider_oscore += LOWRIDER_GOOD_SCORE	
-					BREAK
-					CASE 7
-					CASE 8
-					CASE 9
-						lowrider_oscore += LOWRIDER_PERFECT_SCORE
-					BREAK 
-				ENDSWITCH
-			ELSE
-				IF lowrider_opposition_skill = 4
-					SWITCH temp_int
-						CASE 0
-						CASE 1
-						CASE 2
-							lowrider_oscore += LOWRIDER_OK_SCORE
-						BREAK
-						CASE 3		
-						CASE 4
-						CASE 5
-						CASE 6
-							lowrider_oscore += LOWRIDER_GOOD_SCORE	
-						BREAK
-						CASE 7
-						CASE 8
-						CASE 9
-							lowrider_oscore += LOWRIDER_PERFECT_SCORE
-						BREAK
-					ENDSWITCH
-				ELSE
-					IF lowrider_opposition_skill = 5
-						SWITCH temp_int
-							CASE 0
-							CASE 1
-								lowrider_oscore += LOWRIDER_OK_SCORE
-							BREAK
-							CASE 2
-							CASE 3	
-							CASE 4	
-							CASE 5
-								lowrider_oscore += LOWRIDER_GOOD_SCORE
-							BREAK
-							CASE 6
-							CASE 7	
-							CASE 8
-							CASE 9
-								lowrider_oscore += LOWRIDER_PERFECT_SCORE
-							BREAK 
-						ENDSWITCH
-					ENDIF
-				ENDIF
-			ENDIF
-		ENDIF
-	ENDIF	
+	SWITCH lowrider_opposition_skill
+	CASE 0
+	CASE 1
+		GOSUB lowrider_opposition_skill_1
+	BREAK
+	CASE 2
+		GOSUB lowrider_opposition_skill_2
+	BREAK
+	CASE 3
+		GOSUB lowrider_opposition_skill_3
+	BREAK
+	CASE 4
+		GOSUB lowrider_opposition_skill_4
+	BREAK
+	CASE 5
+		GOSUB lowrider_opposition_skill_5
+	ENDSWITCH
 
 	IF lowrider_oscore < 0
 		lowrider_oscore = 0
 	ENDIF
 
 RETURN
-			  
 
+lowrider_opposition_skill_1:
+	SWITCH temp_int
+	CASE 0
+	CASE 1
+		lowrider_oscore += LOWRIDER_BAD_SCORE
+	RETURN
+	CASE 2
+	CASE 3	
+	CASE 4
+	CASE 5
+		lowrider_oscore += LOWRIDER_OK_SCORE	
+	RETURN
+	CASE 6
+	CASE 7
+	CASE 8
+		lowrider_oscore += LOWRIDER_GOOD_SCORE	
+	RETURN
+	CASE 9
+		lowrider_oscore += LOWRIDER_PERFECT_SCORE
+	ENDSWITCH
+RETURN
 
+lowrider_opposition_skill_2:
+	SWITCH temp_int
+	CASE 0
+		lowrider_oscore += LOWRIDER_BAD_SCORE
+	RETURN
+	CASE 1
+	CASE 2
+	CASE 3	
+	CASE 4
+		lowrider_oscore += LOWRIDER_OK_SCORE
+	RETURN
+	CASE 5
+	CASE 6
+	CASE 7
+		lowrider_oscore += LOWRIDER_GOOD_SCORE
+	RETURN
+	CASE 8
+	CASE 9
+		lowrider_oscore += LOWRIDER_PERFECT_SCORE
+	ENDSWITCH
+RETURN
+
+lowrider_opposition_skill_3:
+	SWITCH temp_int
+	CASE 0
+		lowrider_oscore += LOWRIDER_BAD_SCORE
+	RETURN
+	CASE 1
+	CASE 2
+	CASE 3	
+		lowrider_oscore += LOWRIDER_OK_SCORE
+	RETURN
+	CASE 4
+	CASE 5
+	CASE 6
+		lowrider_oscore += LOWRIDER_GOOD_SCORE	
+	RETURN
+	CASE 7
+	CASE 8
+	CASE 9
+		lowrider_oscore += LOWRIDER_PERFECT_SCORE
+	ENDSWITCH
+RETURN
+
+lowrider_opposition_skill_4:
+	SWITCH temp_int
+	CASE 0
+	CASE 1
+	CASE 2
+		lowrider_oscore += LOWRIDER_OK_SCORE
+	RETURN
+	CASE 3	
+	CASE 4
+	CASE 5
+	CASE 6
+		lowrider_oscore += LOWRIDER_GOOD_SCORE	
+	RETURN
+	CASE 7
+	CASE 8
+	CASE 9
+		lowrider_oscore += LOWRIDER_PERFECT_SCORE
+	ENDSWITCH
+RETURN
+
+lowrider_opposition_skill_5:
+	SWITCH temp_int
+	CASE 0
+	CASE 1
+		lowrider_oscore += LOWRIDER_OK_SCORE
+	RETURN
+	CASE 2
+	CASE 3	
+	CASE 4	
+	CASE 5
+		lowrider_oscore += LOWRIDER_GOOD_SCORE
+	RETURN
+	CASE 6
+	CASE 7	
+	CASE 8
+	CASE 9
+		lowrider_oscore += LOWRIDER_PERFECT_SCORE
+	ENDSWITCH
+RETURN
 
 terminate_lowrider_game:
 lowrider_game_is_active = 0
@@ -1081,84 +1065,98 @@ LOWR_Print_Input_Feedback:
 
  SWITCH last_print
 		DEFAULT
-			IF stored_beat = LOWRIDER_BEAT_PERFECT
-				PRINT_BIG DNC_005 1000 5 // Great timing!
-			ENDIF
-			IF stored_beat = LOWRIDER_BEAT_GOOD
-				PRINT_BIG DNC_006 1000 5 // Well done!
-			ENDIF
-			IF stored_beat = LOWRIDER_BEAT_ALRIGHT
-				PRINT_BIG DNC_007 1000 5  // Alright
-			ENDIF
-			IF stored_beat = LOWRIDER_BEAT_PAST
-				PRINT_BIG DNC_008 1000 5 // Too late!	 
-			ENDIF
-			IF stored_beat = LOWRIDER_BEAT_FUTURE
-				PRINT_BIG DNC_009 1000 5 // Too early!
-			ENDIF
-			IF stored_beat = LOWRIDER_BEAT_WRONG_BUTTON
-				PRINT_BIG DNC_010 1000 5 // Wrong!
-			ENDIF
-			IF stored_beat = LOWRIDER_BEAT_MISTIMED_BUTTON
-				PRINT_BIG DNC_011 1000 5 // Poor timing!
-			ENDIF
-			last_print = 2
+			GOSUB LOWR_PrintInput1
+			last_print = 1
 		BREAK
 
 		CASE 2
-			IF stored_beat = LOWRIDER_BEAT_PERFECT
-				PRINT_BIG DNC_012 1000 5 //Synchronized! 
-			ENDIF
-			IF stored_beat = LOWRIDER_BEAT_GOOD
-				PRINT_BIG DNC_013 1000 5 //That's it! 
-			ENDIF
-			IF stored_beat = LOWRIDER_BEAT_ALRIGHT
-				PRINT_BIG DNC_014 1000 5  //Not bad! 
-			ENDIF
-			IF stored_beat = LOWRIDER_BEAT_PAST
-				PRINT_BIG DNC_015 1000 5 //You missed it! 
-			ENDIF
-			IF stored_beat = LOWRIDER_BEAT_FUTURE
-				PRINT_BIG DNC_016 1000 5 //You're fast! 
-			ENDIF
-			IF stored_beat = LOWRIDER_BEAT_WRONG_BUTTON
-				PRINT_BIG DNC_017 1000 5 //Not that one! 
-			ENDIF
-			IF stored_beat = LOWRIDER_BEAT_MISTIMED_BUTTON
-				PRINT_BIG DNC_018 1000 5 //Try again! 
-			ENDIF
-			++last_print
+			GOSUB LOWR_PrintInput2
 		BREAK
 
 		CASE 3
-			IF stored_beat = LOWRIDER_BEAT_PERFECT
-				PRINT_BIG DNC_019 1000 5 //The master! 
-			ENDIF
-			IF stored_beat = LOWRIDER_BEAT_GOOD
-				PRINT_BIG DNC_020 1000 5 //You got it!
-			ENDIF
-			IF stored_beat = LOWRIDER_BEAT_ALRIGHT
-				PRINT_BIG DNC_021 1000 5  //Can do better!
-			ENDIF
-			IF stored_beat = LOWRIDER_BEAT_PAST
-				PRINT_BIG DNC_022 1000 5 //You're late!
-			ENDIF
-			IF stored_beat = LOWRIDER_BEAT_FUTURE
-				PRINT_BIG DNC_023 1000 5 //Slow down!
-			ENDIF
-			IF stored_beat = LOWRIDER_BEAT_WRONG_BUTTON
-				PRINT_BIG DNC_024 1000 5 //Random!
-			ENDIF
-			IF stored_beat = LOWRIDER_BEAT_MISTIMED_BUTTON
-				PRINT_BIG DNC_025 1000 5 //Not on time!
-			ENDIF
-			++last_print
+			GOSUB LOWR_PrintInput3
 		BREAK
 
 	ENDSWITCH
  
+++last_print
+
 RETURN
 
+LOWR_PrintInput1:
+	SWITCH stored_beat
+	CASE LOWRIDER_BEAT_PERFECT
+		PRINT_BIG DNC_005 1000 5 // Great timing!
+	RETURN
+	CASE LOWRIDER_BEAT_GOOD
+		PRINT_BIG DNC_006 1000 5 // Well done!
+	RETURN
+	CASE LOWRIDER_BEAT_ALRIGHT
+		PRINT_BIG DNC_007 1000 5  // Alright
+	RETURN
+	CASE LOWRIDER_BEAT_PAST
+		PRINT_BIG DNC_008 1000 5 // Too late!	 
+	RETURN
+	CASE LOWRIDER_BEAT_FUTURE
+		PRINT_BIG DNC_009 1000 5 // Too early!
+	RETURN
+	CASE LOWRIDER_BEAT_WRONG_BUTTON
+		PRINT_BIG DNC_010 1000 5 // Wrong!
+	RETURN
+	CASE LOWRIDER_BEAT_MISTIMED_BUTTON
+		PRINT_BIG DNC_011 1000 5 // Poor timing!
+	ENDSWITCH
+RETURN
+
+LOWR_PrintInput2:
+	SWITCH stored_beat
+	CASE LOWRIDER_BEAT_PERFECT
+		PRINT_BIG DNC_012 1000 5 //Synchronized! 
+	RETURN
+	CASE LOWRIDER_BEAT_GOOD
+		PRINT_BIG DNC_013 1000 5 //That's it! 
+	RETURN
+	CASE LOWRIDER_BEAT_ALRIGHT
+		PRINT_BIG DNC_014 1000 5  //Not bad! 
+	RETURN
+	CASE LOWRIDER_BEAT_PAST
+		PRINT_BIG DNC_015 1000 5 //You missed it! 
+	RETURN
+	CASE LOWRIDER_BEAT_FUTURE
+		PRINT_BIG DNC_016 1000 5 //You're fast! 
+	RETURN
+	CASE LOWRIDER_BEAT_WRONG_BUTTON
+		PRINT_BIG DNC_017 1000 5 //Not that one! 
+	RETURN
+	CASE LOWRIDER_BEAT_MISTIMED_BUTTON
+		PRINT_BIG DNC_018 1000 5 //Try again! 
+	ENDSWITCH
+RETURN
+
+LOWR_PrintInput3:
+	SWITCH stored_beat
+	CASE LOWRIDER_BEAT_PERFECT
+		PRINT_BIG DNC_019 1000 5 //The master! 
+	RETURN
+	CASE LOWRIDER_BEAT_GOOD
+		PRINT_BIG DNC_020 1000 5 //You got it!
+	RETURN
+	CASE LOWRIDER_BEAT_ALRIGHT
+		PRINT_BIG DNC_021 1000 5  //Can do better!
+	RETURN
+	CASE LOWRIDER_BEAT_PAST
+		PRINT_BIG DNC_022 1000 5 //You're late!
+	RETURN
+	CASE LOWRIDER_BEAT_FUTURE
+		PRINT_BIG DNC_023 1000 5 //Slow down!
+	RETURN
+	CASE LOWRIDER_BEAT_WRONG_BUTTON
+		PRINT_BIG DNC_024 1000 5 //Random!
+	RETURN
+	CASE LOWRIDER_BEAT_MISTIMED_BUTTON
+		PRINT_BIG DNC_025 1000 5 //Not on time!
+	ENDSWITCH
+RETURN
 
 /********************************************
 			UPDATE OVERALL REPORT
@@ -1211,17 +1209,15 @@ LOWR_Update_Overall_Report:
 						IF lowr_overall_state = LOWRIDER_OVERALL_GOOD 
 							lowr_speech_request = LOWRIDER_SPEECH_BAD
 							TIMERB = 0 // Reset the timer used to count the time limit to trigger same context 
-							PRINT_BIG DNC_003 50000 7 // BAD! //use a big number, the next state will brak it
-							lowr_overall_state = LOWRIDER_OVERALL_BAD
 						ELSE
 							//--- Player has never moved away from his BAD state
 							IF TIMERB >= LOWRIDER_TIME_TO_TRIGGER_SPEECH
 								lowr_speech_request = LOWRIDER_SPEECH_BAD
 								TIMERB = 0 // Reset the timer used to count the time limit to trigger same context
 							ENDIF
+						ENDIF
 							PRINT_BIG DNC_003 50000 7 // BAD! //use a big number, the next state will brak it
 							lowr_overall_state = LOWRIDER_OVERALL_BAD
-						ENDIF
 					ENDIF
 				ENDIF
 			ENDIF
@@ -1246,12 +1242,11 @@ SWITCH lowr_speech_state
 		IF lowr_speech_request = LOWRIDER_SPEECH_GOOD
 			lowr_speech_state = LOWRIDER_SPEECH_REQUEST_GOOD
 			lowr_speech_request = -1
-			BREAK
-		ENDIF  
-		IF lowr_speech_request = LOWRIDER_SPEECH_BAD
-			lowr_speech_state = LOWRIDER_SPEECH_REQUEST_BAD
-			lowr_speech_request = -1
-			BREAK
+		ELSE
+			IF lowr_speech_request = LOWRIDER_SPEECH_BAD
+				lowr_speech_state = LOWRIDER_SPEECH_REQUEST_BAD
+				lowr_speech_request = -1
+			ENDIF  
 		ENDIF    
 	BREAK 
 
@@ -1290,29 +1285,25 @@ SWITCH lowr_speech_counter
 
 	CASE 1
 		LOAD_MISSION_AUDIO 1 SOUND_LOWR_EA
-		++lowr_speech_counter 
 	BREAK 
 	CASE 2
 		LOAD_MISSION_AUDIO 1 SOUND_LOWR_EB
-		++lowr_speech_counter 
 	BREAK 
 	CASE 3
 		LOAD_MISSION_AUDIO 1 SOUND_LOWR_EC
-		++lowr_speech_counter
 	BREAK
 	CASE 4
 		LOAD_MISSION_AUDIO 1 SOUND_LOWR_ED 
-		++lowr_speech_counter
 	BREAK 
 	CASE 5
 		LOAD_MISSION_AUDIO 1 SOUND_LOWR_EE
-		++lowr_speech_counter
 	BREAK 
 	DEFAULT
 		LOAD_MISSION_AUDIO 1 SOUND_LOWR_EF
-		lowr_speech_counter = 1
+		lowr_speech_counter = 0
 	BREAK 
 ENDSWITCH
+		++lowr_speech_counter
 RETURN
 /*******************************************
 			RETRIEVE SPEECH BAD
@@ -1323,29 +1314,25 @@ SWITCH lowr_speech_counter
 
 	CASE 1
 		LOAD_MISSION_AUDIO 1 SOUND_LOWR_FA
-		++lowr_speech_counter
 	BREAK
 	CASE 2
 		LOAD_MISSION_AUDIO 1 SOUND_LOWR_FB
-		++lowr_speech_counter 
 	BREAK 
 	CASE 3
 		LOAD_MISSION_AUDIO 1 SOUND_LOWR_FC
-		++lowr_speech_counter 
 	BREAK 
 	CASE 4
 		LOAD_MISSION_AUDIO 1 SOUND_LOWR_FD 
-		++lowr_speech_counter
 	BREAK
 	CASE 5
 		LOAD_MISSION_AUDIO 1 SOUND_LOWR_FE 
-		++lowr_speech_counter
 	BREAK 
 	DEFAULT
-		LOAD_MISSION_AUDIO 1 SOUND_LOWR_FF
-		lowr_speech_counter = 1
+		LOAD_MISSION_AUDIO 1 SOUND_LOWR_FF 
+		lowr_speech_counter = 0
 	BREAK 
 ENDSWITCH
+		++lowr_speech_counter
 RETURN
 // FIXEDGROVE: END
 
@@ -1386,11 +1373,6 @@ LOWR_update_score_and_stats:
 			lowr_good_beat_counter++
 		BREAK
 		CASE LOWRIDER_BEAT_PAST
-			IF lowrider_pscore > 0
-				lowrider_pscore += LOWRIDER_BAD_SCORE 
-			ENDIF
-			lowr_bad_beat_counter++
-		BREAK
 		CASE LOWRIDER_BEAT_FUTURE
 			IF lowrider_pscore > 0
 				lowrider_pscore += LOWRIDER_BAD_SCORE 
@@ -1398,11 +1380,6 @@ LOWR_update_score_and_stats:
 			lowr_bad_beat_counter++
 		BREAK
 		CASE LOWRIDER_BEAT_WRONG_BUTTON
-			IF lowrider_pscore > 0
-				lowrider_pscore += LOWRIDER_VBAD_SCORE 
-			ENDIF
-			lowr_bad_beat_counter++
-		BREAK
 		CASE LOWRIDER_BEAT_MISTIMED_BUTTON
 			IF lowrider_pscore > 0
 				lowrider_pscore += LOWRIDER_VBAD_SCORE 
@@ -1471,6 +1448,13 @@ LOWR_get_stick_position:
 	ENDIF
 
 RETURN
+
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXP
+
 }
 
 			

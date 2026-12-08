@@ -105,10 +105,11 @@ SCRIPT_NAME IMPEXPM
 	IF NOT impexp_has_been_initialised = 99
 
 		// fake create
-		IF impexp_has_been_initialised = -1000
-			CREATE_OBJECT_NO_OFFSET NF_BLACKBOARD 0.0 0.0 0.0 board	
-			CREATE_CAR_GENERATOR_WITH_PLATE 0.0 0.0 0.0	180.0 EUROS -1 -1 FALSE 50 0 0 10000 IMPEXP__ impexp_car_gen[0]
-		ENDIF
+		GOTO impexp_skip_over_creates //IF impexp_has_been_initialised = -1000
+			CREATE_OBJECT_NO_OFFSET NF_BLACKBOARD x y z board	
+			CREATE_CAR_GENERATOR_WITH_PLATE x y z heading i i i i i i i i $impexp_text_label impexp_car_gen[i]
+			WRITE_DEBUG PADDINGXPADDINGXPAD
+ 		impexp_skip_over_creates: //ENDIF
 
 		// create blackboard
 		IF NOT DOES_OBJECT_EXIST board
@@ -203,20 +204,20 @@ GOSUB impexp_update_car_gens
 //WRITE_DEBUG impexp_main_started
 
 // fake creates
-IF m_goals = -1
-	CREATE_CAR PONY 0.0 0.0 0.0	crane_car
-	CREATE_CAR PONY 0.0 0.0 0.0 last_crane_car
-	CREATE_CAR PONY 0.0 0.0 0.0 export_car
-	CREATE_OBJECT WOODENBOX 0.0 0.0 0.0 board
-	CREATE_OBJECT WOODENBOX 0.0 0.0 0.0 cross_out[0]
-	CREATE_OBJECT WOODENBOX 0.0 0.0 0.0 export_name[0]
-	CREATE_OBJECT WOODENBOX 0.0 0.0 0.0 import_name[0]
-	CREATE_OBJECT WOODENBOX 0.0 0.0 0.0 selector_obj
-//	CREATE_OBJECT WOODENBOX 0.0 0.0 0.0 door1
-//	CREATE_OBJECT WOODENBOX 0.0 0.0 0.0 door2
-	CREATE_OBJECT WOODENBOX 0.0 0.0 0.0 magno_arm
-	CREATE_OBJECT WOODENBOX 0.0 0.0 0.0 wanted_list_object
-ENDIF
+GOTO impexp_skip_fake_creates
+	CREATE_CAR PONY x y z	crane_car
+	CREATE_CAR PONY x y z last_crane_car
+	CREATE_CAR PONY x y z export_car
+	CREATE_OBJECT WOODENBOX x y z board
+	CREATE_OBJECT WOODENBOX x y z cross_out[i]
+	CREATE_OBJECT WOODENBOX x y z export_name[i]
+	CREATE_OBJECT WOODENBOX x y z import_name[i]
+	CREATE_OBJECT WOODENBOX x y z selector_obj
+//	CREATE_OBJECT WOODENBOX x y z door1
+//	CREATE_OBJECT WOODENBOX x y z door2
+	CREATE_OBJECT WOODENBOX x y z magno_arm
+	CREATE_OBJECT WOODENBOX x y z wanted_list_object
+impexp_skip_fake_creates:
 
 m_goals = 0
 last_crane_car = -1
@@ -371,9 +372,8 @@ WAIT 0
 					
 						// display corona
 						IF IS_PLAYER_PLAYING player1
-							IF LOCATE_CHAR_ANY_MEANS_3D scplayer -1577.9417 52.6333 16.3281 4.0 4.0 6.0 TRUE
+							LOCATE_CHAR_ANY_MEANS_3D scplayer -1577.9417 52.6333 16.3281 4.0 4.0 6.0 TRUE
 								// fuck all
-							ENDIF
 						ENDIF
 
 						GET_RANDOM_CAR_IN_SPHERE_NO_SAVE -1577.9417 52.6333 16.3281	4.0 -1 car
@@ -402,22 +402,20 @@ WAIT 0
 												export_car = car
 																									
 												
-												IF IS_CAR_PASSENGER_SEAT_FREE car 0
-													CREATE_RANDOM_CHAR -1576.88 55.26 8.57 crane_ped
-													WARP_CHAR_INTO_CAR_AS_PASSENGER crane_ped car 0
-													SET_CHAR_VISIBLE crane_ped FALSE
-													//WRITE_DEBUG ped_is_in_car 
-												ELSE
+												IF NOT IS_CAR_PASSENGER_SEAT_FREE car 0
 													GET_CHAR_IN_CAR_PASSENGER_SEAT car 0 crane_ped
 													DELETE_CHAR crane_ped
+													//WRITE_DEBUG ped_is_deleted
+												//ELSE
+													//WRITE_DEBUG ped_is_in_car 
+												ENDIF
 													CREATE_RANDOM_CHAR -1576.88 55.26 8.57 crane_ped
 													WARP_CHAR_INTO_CAR_AS_PASSENGER crane_ped car 0
 													SET_CHAR_VISIBLE crane_ped FALSE
-													//WRITE_DEBUG ped_is_deleted
-												ENDIF
 
-												m_goals++
 												TIMERA = 0
+												//m_goals++
+												GOTO impexp_skip_over_this
 											ELSE
 												IF NOT IS_MESSAGE_BEING_DISPLAYED 
 													PRINT IE23 3000 1
@@ -464,6 +462,7 @@ WAIT 0
 						ENDIF
 
 					ENDIF
+					impexp_skip_over_this:
 
 					IF m_goals = 1
 
@@ -798,9 +797,7 @@ WAIT 0
 						temp_int++
 						ENDWHILE
 
-						temp_int = impexp_selected_day
-						
-						SET_MENU_COLUMN impexp_panel 0 $impexp_day[temp_int] $impexp_menu_text_label[0] $impexp_menu_text_label[1] $impexp_menu_text_label[2] $impexp_menu_text_label[3] $impexp_menu_text_label[4] $impexp_menu_text_label[5] DUMMY DUMMY DUMMY DUMMY DUMMY DUMMY
+						SET_MENU_COLUMN impexp_panel 0 $impexp_day[impexp_selected_day] $impexp_menu_text_label[0] $impexp_menu_text_label[1] $impexp_menu_text_label[2] $impexp_menu_text_label[3] $impexp_menu_text_label[4] $impexp_menu_text_label[5] DUMMY DUMMY DUMMY DUMMY DUMMY DUMMY
 						SET_MENU_COLUMN impexp_panel 1 COST DUMMY DUMMY DUMMY DUMMY DUMMY DUMMY DUMMY DUMMY DUMMY DUMMY DUMMY DUMMY
 
 						temp_int = 0
@@ -1328,16 +1325,9 @@ load_wanted_car_list:
 	IF flag_player_on_mission = 1
 	AND NOT steal4_flag = 1
 		//WRITE_DEBUG FLAG_PLAYER_ON_MISSION 
-		current_wanted_car_list[0] = -1
-		current_wanted_car_list[1] = -1
-		current_wanted_car_list[2] = -1
-		current_wanted_car_list[3] = -1
-		current_wanted_car_list[4] = -1
-		current_wanted_car_list[5] = -1
-		current_wanted_car_list[6] = -1
-		current_wanted_car_list[7] = -1
-		current_wanted_car_list[8] = -1
-		current_wanted_car_list[9] = -1
+		REPEAT 9 i
+		current_wanted_car_list[i] = -1
+		ENDREPEAT
 	ELSE
 
 		// check if all the wanted cars have been got
@@ -1430,6 +1420,13 @@ load_import_car_list:
 	
 	//GET_CURRENT_DAY_OF_WEEK temp_int
 
+temp_int2 = import_car_list_input
+REPEAT 6 temp_int
+current_import_car_list[temp_int] = unlocked_import_cars[temp_int2]
+temp_int2 += 7
+ENDREPEAT
+
+/*
 	// sunday
 	SWITCH import_car_list_input
 		CASE 0
@@ -1501,6 +1498,7 @@ load_import_car_list:
 			current_import_car_list[5] = unlocked_import_cars[41]
 		BREAK
 	ENDSWITCH
+*/
 
 RETURN
 
@@ -1886,20 +1884,11 @@ ie_create_custom_plates:
 			ENDIF
 		BREAK
 		CASE JESTER
-			GENERATE_RANDOM_INT_IN_RANGE 0 5 temp_int
-			IF temp_int = 0
-				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &__SWAV__
-			ENDIF
+			GENERATE_RANDOM_INT_IN_RANGE 0 3 temp_int
 			IF temp_int = 1
-				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &_GR01N__
-			ENDIF
-			IF temp_int = 2
-				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &_G_MAN__
-			ENDIF
-			IF temp_int = 3
 				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &_X2_GAV_
 			ENDIF
-			IF temp_int = 4
+			IF temp_int = 2
 				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &__G3PO__
 			ENDIF
 		BREAK
@@ -1920,9 +1909,6 @@ ie_create_custom_plates:
 		BREAK
 		CASE FELTZER
 			GENERATE_RANDOM_INT_IN_RANGE 0 5 temp_int
-			IF temp_int = 0
-				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &DR_DR_F_	
-			ENDIF
 			IF temp_int = 1
 				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &433_ADF_	
 			ENDIF
@@ -1930,9 +1916,6 @@ ie_create_custom_plates:
 				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &DR_F_MBE	
 			ENDIF	
 			IF temp_int = 3
-				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &GPP4YR0L	
-			ENDIF
-			IF temp_int = 4
 				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &ANN_F3RG	
 			ENDIF
 		BREAK
@@ -1997,12 +1980,6 @@ ie_create_custom_plates:
 			IF temp_int = 0
 				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &T00_FAST 
 			ENDIF
-			IF temp_int = 1
-				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &EA_SUCKS 
-			ENDIF
-			IF temp_int = 2
-				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &FUCK_Y0U 
-			ENDIF
 		BREAK
 		DEFAULT
 			GOSUB ie_random_custom_plate
@@ -2056,6 +2033,19 @@ ie_random_custom_plate:
 
 RETURN
 
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+RETURN
 
 
 }			
@@ -2113,7 +2103,4 @@ impexp_car_check_loop:
 GOTO impexp_car_check_loop
 
 }							
-
-										
-
 

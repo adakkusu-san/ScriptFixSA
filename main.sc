@@ -486,7 +486,6 @@ VAR_INT camera_position_int
 
 // *******************************************RACES variables******************************************************
 
-// AIR RACE VARIABLES
 // FIXEDGROVE: START - repurposed previously unused variables
 // was VAR_INT race_best_position_airrace[6] race_best_time_airrace[6] done_race_progress_airrace[6]
 VAR_FLOAT impound_radius_x[3] impound_radius_y[3] impound_radius_z[3]
@@ -667,19 +666,19 @@ grove_blip_icon	= RADAR_SPRITE_SWEET //GET NEW BLIP FOR THIS
 
 GOTO dont_run_the_blips
 
-	ADD_SHORT_RANGE_SPRITE_BLIP_FOR_COORD x y z i emmets_shop_blip
-	ADD_SHORT_RANGE_SPRITE_BLIP_FOR_COORD x y z i barber_shop1
-	ADD_SHORT_RANGE_SPRITE_BLIP_FOR_COORD x y z i food_shop1
-	ADD_SHORT_RANGE_SPRITE_BLIP_FOR_COORD x y z i clothes_shop1
+	ADD_SHORT_RANGE_SPRITE_BLIP_FOR_COORD x y z i emmets_shop_blip //Clothes
+	ADD_SHORT_RANGE_SPRITE_BLIP_FOR_COORD x y z i barber_shop1 //Barbers
+	ADD_SHORT_RANGE_SPRITE_BLIP_FOR_COORD x y z i food_shop1 //Pizza
+ 	ADD_SHORT_RANGE_SPRITE_BLIP_FOR_COORD x y z i clothes_shop1 //Clothes
 	ADD_SPRITE_BLIP_FOR_CONTACT_POINT x y z i intro_contact_blip
-	ADD_SPRITE_BLIP_FOR_CONTACT_POINT x y z i sweet_contact_blip
+	ADD_SPRITE_BLIP_FOR_CONTACT_POINT x y z i sweet_contact_blip	
 	ADD_SPRITE_BLIP_FOR_CONTACT_POINT x y z i ryder_contact_blip
 	ADD_SPRITE_BLIP_FOR_CONTACT_POINT x y z i smoke_contact_blip
 	ADD_SPRITE_BLIP_FOR_CONTACT_POINT x y z i strap_contact_blip
 	ADD_SPRITE_BLIP_FOR_CONTACT_POINT x y z i crash_contact_blip
 	ADD_SPRITE_BLIP_FOR_CONTACT_POINT x y z i cesar_contact_blip
 	ADD_SPRITE_BLIP_FOR_CONTACT_POINT x y z i bcrash_contact_blip
-	ADD_SPRITE_BLIP_FOR_CONTACT_POINT x y z i cat_contact_blip
+	ADD_SPRITE_BLIP_FOR_CONTACT_POINT x y z i cat_contact_blip  //cat lodge
 	ADD_SPRITE_BLIP_FOR_CONTACT_POINT x y z i truth_contact_blip
 	ADD_SPRITE_BLIP_FOR_CONTACT_POINT x y z i bcesar_contact_blip
 	ADD_SPRITE_BLIP_FOR_CONTACT_POINT x y z i scrash_contact_blip
@@ -692,14 +691,14 @@ GOTO dont_run_the_blips
 	ADD_SPRITE_BLIP_FOR_CONTACT_POINT x y z i trace_contact_blip2
 	ADD_SPRITE_BLIP_FOR_CONTACT_POINT x y z i desert_contact_blip
 	ADD_SPRITE_BLIP_FOR_CONTACT_POINT x y z i desert2_contact_blip
-	ADD_SPRITE_BLIP_FOR_CONTACT_POINT x y z i casino_contact_blip
-	ADD_SPRITE_BLIP_FOR_CONTACT_POINT x y z i Theheist_contact_blip
+	ADD_SPRITE_BLIP_FOR_CONTACT_POINT x y z i casino_contact_blip //TRIAD CASINO
+	ADD_SPRITE_BLIP_FOR_CONTACT_POINT x y z i Theheist_contact_blip //ROB MAFIA CASINO
 	ADD_SPRITE_BLIP_FOR_CONTACT_POINT x y z i doc_contact_blip
 	ADD_SPRITE_BLIP_FOR_CONTACT_POINT x y z i vcrash_contact_blip
-	ADD_SPRITE_BLIP_FOR_CONTACT_POINT x y z i heist_contact_blip
+	ADD_SPRITE_BLIP_FOR_CONTACT_POINT x y z i heist_contact_blip //MAFIA CASINO
 	ADD_SPRITE_BLIP_FOR_CONTACT_POINT x y z i mansion_contact_blip
-	ADD_SPRITE_BLIP_FOR_CONTACT_POINT x y z i grove_contact_blip
-	ADD_SPRITE_BLIP_FOR_CONTACT_POINT x y z i pilot_contact_blip
+	ADD_SPRITE_BLIP_FOR_CONTACT_POINT x y z i grove_contact_blip	//REMOVE
+	ADD_SPRITE_BLIP_FOR_CONTACT_POINT x y z i pilot_contact_blip	
 	ADD_SPRITE_BLIP_FOR_CONTACT_POINT x y z i dschool_contact_blip
 	ADD_SHORT_RANGE_SPRITE_BLIP_FOR_CONTACT_POINT x y z i boat_school_blip
 	ADD_SHORT_RANGE_SPRITE_BLIP_FOR_CONTACT_POINT x y z i bike_school_blip
@@ -707,14 +706,17 @@ GOTO dont_run_the_blips
 	ADD_SHORT_RANGE_SPRITE_BLIP_FOR_CONTACT_POINT x y z i save_house_blip[i]
 	ADD_SHORT_RANGE_SPRITE_BLIP_FOR_CONTACT_POINT x y z i quarry_contact_blip
 	ADD_SHORT_RANGE_SPRITE_BLIP_FOR_COORD x y z i mod_garage_blips[i]
+
 	ADD_SPRITE_BLIP_FOR_CONTACT_POINT x y z i showroom_contact_blip
 	ADD_SPRITE_BLIP_FOR_CONTACT_POINT x y z i zero_contact_blip
 	ADD_SPRITE_BLIP_FOR_CONTACT_POINT x y z i airstrip_contact_blip
+
 	ADD_SHORT_RANGE_SPRITE_BLIP_FOR_COORD x y z i tucking_contact_blip
 	CREATE_PROTECTION_PICKUP x y z i model_index territory_pickup
 	CREATE_PICKUP KEYCARD i x y z millies_keycard_pickup
 	ADD_SPRITE_BLIP_FOR_CONTACT_POINT x y z i Thekeycard_contact_blip
 	CREATE_LOCKED_PROPERTY_PICKUP x y z PROP_4 save_housepickup[i]
+	
 	CREATE_OBJECT ad_flatdoor x y z riot2_door[i]
 
 	WRITE_DEBUG AAAAAAAAA
@@ -1089,7 +1091,7 @@ ENDIF
 DO_FADE 0 FADE_OUT
 DISPLAY_ZONE_NAMES FALSE
 WAIT 0
-WAIT 0
+//WAIT 0
 
 SET_MAX_WANTED_LEVEL 4	
 
@@ -1133,13 +1135,12 @@ VAR_INT number_of_instances_of_streamed_script
 
 number_of_instances_of_streamed_script = 0
 
-WAIT 0
-WAIT 0
 WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGX
 WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGX
 WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGX
 WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGX
 WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDI
 
 mission_start:
 
@@ -1412,8 +1413,8 @@ ENDIF //IF IS_PLAYER_PLAYING player1
 
 GOTO mission_start
 
-WAIT 0
-WAIT 0
+wait 0 // padding
+wait 0 // padding
 
 }
 
@@ -1576,6 +1577,7 @@ WAIT mission_trigger_wait_time
 	ENDIF
 	
 GOTO sweet_mission_loop_inner
+
 
 RETURN
 WAIT 0
@@ -2745,16 +2747,38 @@ WAIT 0
 			IF IS_PLAYER_PLAYING player1
 				IF CAN_PLAYER_START_MISSION player1
 					IF flag_mob_sanfran[3] = 1 
-					REPEAT 4 i
-						IF LOCATE_CHAR_ON_FOOT_3D scplayer traceX[i] traceY[i] traceZ[i] 1.2 1.2 2.0 FALSE
+						IF LOCATE_CHAR_ON_FOOT_3D scplayer traceX[0] traceY[0] traceZ[0] 1.2 1.2 2.0 FALSE
 							flag_player_on_mission = 1
 							SET_PLAYER_CONTROL player1 OFF
 							PRINT_BIG TRACE_1 1000 2 //"trace mission 1" //CHRIS R //Race Tournament
 							show_race_selection = TRUE
-							menu_mode = i 
+							menu_mode = LA_RACES 
 							LOAD_AND_LAUNCH_MISSION racetour.sc
 						ENDIF
-					ENDREPEAT
+						IF LOCATE_CHAR_ON_FOOT_3D scplayer traceX[1] traceY[1] traceZ[1] 1.2 1.2 2.0 FALSE
+							flag_player_on_mission = 1
+							SET_PLAYER_CONTROL player1 OFF
+							PRINT_BIG TRACE_1 1000 2 //"trace mission 1" //CHRIS R //Race Tournament
+							show_race_selection = TRUE 
+							menu_mode = SF_RACES 
+							LOAD_AND_LAUNCH_MISSION racetour.sc
+						ENDIF
+						IF LOCATE_CHAR_ON_FOOT_3D scplayer traceX[2] traceY[2] traceZ[2] 1.2 1.2 2.0 FALSE
+							flag_player_on_mission = 1
+							SET_PLAYER_CONTROL player1 OFF
+							PRINT_BIG TRACE_1 1000 2 //"trace mission 1" //CHRIS R //Race Tournament
+							show_race_selection = TRUE 
+							menu_mode = LV_RACES 
+							LOAD_AND_LAUNCH_MISSION racetour.sc
+						ENDIF
+						IF LOCATE_CHAR_ON_FOOT_3D scplayer traceX[3] traceY[3] traceZ[3] 1.2 1.2 2.0 FALSE
+							flag_player_on_mission = 1
+							SET_PLAYER_CONTROL player1 OFF
+							PRINT_BIG TRACE_1 1000 2 //"trace mission 1" //CHRIS R //Race Tournament
+							show_race_selection = TRUE 
+							menu_mode = AIR_RACES 
+							LOAD_AND_LAUNCH_MISSION racetour.sc
+						ENDIF
 					ENDIF
 				ENDIF
 			ENDIF
@@ -3265,7 +3289,7 @@ WAIT mission_trigger_wait_time
 				ENDIF
 				IF LOCATE_CHAR_ON_FOOT_3D scplayer mansionX mansionY mansionZ 1.2 1.2 2.0 FALSE
 					IF flag_mansion_mission_counter = 1
-					AND flag_mob_LA2[0] = 1 // FIXEDGROVE: check if player answered rosenberg phonecall
+					//AND flag_mob_LA2[0] = 1 // FIXEDGROVE: check if player answered rosenberg phonecall
 						flag_player_on_mission = 1
 						PRINT_BIG ( MAN_2 ) 1000 2 //"mansion mission 2" //CRAIG //Steal Harrier
 						GOSUB LA_mansion_script_cut1
@@ -3486,12 +3510,12 @@ IF IS_PLAYER_PLAYING player1
     ELSE
 		// FIXEDGROVE: START - shut the ammu interiors while on a call
 		IF main_visible_area = 0
-			GOSUB toggle_ammu_main_shut
+				GOSUB toggle_ammu_main_shut
 		ELSE
 		// FIXEDGROVE: END
 
 		//IF NOT main_visible_area = 0
-        	GOSUB dont_start_range_true
+		GOSUB dont_start_range_true
         ENDIF
 	ENDIF
 
@@ -3506,6 +3530,7 @@ GOTO shoot_range_loop_inner
 }
 
 WRITE_DEBUG PADDINGXPAD
+
 
 // ************************************************************************************************************
 // *******************************************gym**************************************************************
@@ -3525,7 +3550,7 @@ WAIT 70
     IF flag_player_on_mission = 0
         
 		IF flag_mob_la1[6] = 1
-		    GOSUB toggle_gym_main_open
+			GOSUB toggle_gym_main_open
 		ENDIF
 
         IF IS_PLAYER_PLAYING player1
@@ -3559,7 +3584,7 @@ WAIT 70
 	ENDIF
 
 GOTO gym_loop_inner
-                                                
+
 }
 
 RETURN
@@ -3567,7 +3592,6 @@ WAIT 0
 WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGX
 WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGX
 WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGX
- 
 
 // ************************************************************************************************************
 // *******************************************trucking*********************************************************
@@ -4155,7 +4179,7 @@ toggle_ammu_main_open:
 
 toggle_ammu_main:
 	IF flag_sweet_mission_counter > 7 // if player has unlocked ammunation
-		IF flag_cell_nation = sr_i // a call is not ongoing
+		IF flag_cell_nation = sr_i
 			IF switch_the_ammu_interiors_off = sr_i
 				SWITCH_ENTRY_EXIT ammun1 i
 				SWITCH_ENTRY_EXIT ammun2 i
@@ -4169,7 +4193,7 @@ toggle_ammu_main:
 RETURN
 
 toggle_ammu_main_shut:
-	sr_i = TRUE
+	sr_i = TRUE // a call is ongoing
 	i = FALSE
 GOTO toggle_ammu_main
 
@@ -4191,6 +4215,197 @@ toggle_gym_main_shut:
 	i = FALSE
 GOTO toggle_gym_main
 
+/*
+ie_create_custom_plates:
+
+	SWITCH current_import_car_list[impexp_selected_car]
+		CASE CLUB
+			CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &N13_LLF_
+		BREAK
+		CASE EUROS
+			CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &_DS3MP__
+		BREAK
+		CASE SUPERGT
+			CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &_CMACD1_
+		BREAK
+		CASE WINDSOR
+			GENERATE_RANDOM_INT_IN_RANGE 0 3 i
+			IF i = 0
+				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &__C0S___
+			ENDIF
+		BREAK
+		CASE JESTER
+			GENERATE_RANDOM_INT_IN_RANGE 0 5 i
+			IF i = 0
+				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &__SWAV__
+			ENDIF
+			IF i = 1
+				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &_GR01N__
+			ENDIF
+			IF i = 2
+				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &_G_MAN__
+			ENDIF
+			IF i = 3
+				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &_X2_GAV_
+			ENDIF
+			IF i = 4
+				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &__G3PO__
+			ENDIF
+		BREAK
+		CASE SENTINEL
+			GENERATE_RANDOM_INT_IN_RANGE 0 3 i
+			IF i = 0
+				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &D0N_D0N_
+			ENDIF
+			IF i = 1
+				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &_D0_NNY_
+			ENDIF
+			IF i = 2
+		   		CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &TH3_D0N_
+			ENDIF
+		BREAK
+		CASE CAMPER
+			CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &SJM1985
+		BREAK
+		CASE FELTZER
+			GENERATE_RANDOM_INT_IN_RANGE 0 5 i
+			IF i = 0
+				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &DR_DR_F_	
+			ENDIF
+			IF i = 1
+				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &433_ADF_	
+			ENDIF
+			IF i = 2
+				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &DR_F_MBE	
+			ENDIF	
+			IF i = 3
+				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &GPP4YR0L	
+			ENDIF
+			IF i = 4
+				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &ANN_F3RG	
+			ENDIF
+		BREAK
+		CASE SABRE
+			CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &__FR4Z__
+		BREAK
+		CASE CHEETAH
+			CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &_IMY_AK_
+		BREAK
+		CASE COMET
+			CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &_L0LLY__
+		BREAK
+		CASE INFERNUS
+			CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &_J_L33S_
+		BREAK
+		CASE RANCHER
+			CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &S4_LIJON
+		BREAK
+		CASE BLISTAC
+			GENERATE_RANDOM_INT_IN_RANGE 0 2 i
+			IF i = 0
+				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &DI5CO5TU
+			ELSE
+				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &SM53_NUV
+			ENDIF
+		BREAK
+		CASE BANSHEE
+			GENERATE_RANDOM_INT_IN_RANGE 0 3 i
+			IF i = 0
+				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &J3NYTAL5
+			ENDIF
+			IF i = 1
+				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &_J3_NCF_
+			ENDIF
+			IF i = 2
+				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &DD0_N4LD
+			ENDIF
+		BREAK
+		CASE BFINJECT
+			CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &LA5H_L3Y
+		BREAK
+		CASE PATRIOT
+			GENERATE_RANDOM_INT_IN_RANGE 0 4 i
+			IF i = 0
+				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &AL3X_RES
+			ENDIF
+			IF i = 1
+				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &R_F3RG1E
+			ENDIF
+			IF i = 2
+				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &H4_NNAHF
+			ENDIF
+			IF i = 3
+				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &CL41_RES 
+			ENDIF
+		BREAK 
+		CASE BLADE
+			CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &R055_MCL 
+		BREAK
+		CASE BULLET
+			GENERATE_RANDOM_INT_IN_RANGE 0 4 i
+			IF i = 0
+				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &T00_FAST 
+			ENDIF
+			IF i = 1
+				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &EA_SUCKS 
+			ENDIF
+			IF i = 2
+				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &FUCK_Y0U 
+			ENDIF
+		BREAK
+		DEFAULT
+			GOSUB ie_random_custom_plate
+		BREAK
+	ENDSWITCH
+
+RETURN
+
+ie_random_custom_plate:
+
+	GENERATE_RANDOM_INT_IN_RANGE 0 100 i
+
+	SWITCH i
+		CASE 0
+			CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &R4N_G3RS
+		BREAK
+		CASE 1
+			CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &GL4S_G0W
+		BREAK
+		CASE 2
+			CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &_ARRAN__
+		BREAK
+		CASE 3
+			CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &AM0_RUS0
+		BREAK
+		CASE 4
+			CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &_AMAT0__
+		BREAK
+		CASE 5
+			CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &_GA_ZZA_
+		BREAK
+		CASE 6
+			CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &ZID_ANE_
+		BREAK
+		CASE 7
+			CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &MC_C01ST
+		BREAK
+		CASE 8
+			CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &BAW_BAG_
+		BREAK
+		CASE 9
+			CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &BR0_D1E_
+		BREAK
+		CASE 10
+			CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &MR_J0BBY
+		BREAK
+		CASE 11
+			CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &BR0_DICK
+		BREAK
+	ENDSWITCH	 
+
+RETURN
+
+*/
 WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
 WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
 WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
@@ -4581,10 +4796,11 @@ GOTO vehicle_oddjob_loop_inner
 
 }
 
+	
 WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
 WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
 WRITE_DEBUG PADDINGXPADDINGXPADDIN
-	
+
 
 // ************************************************************************************************************
 // ************************************************************************************************************
@@ -4794,7 +5010,6 @@ impound_loop_inner:
 GOTO impound_loop_inner 
 
 }
-
 // FIXEDGROVE: START - moved some logic here
 start_streamed_script_valet:
 	STREAM_SCRIPT valet.sc
@@ -4971,7 +5186,6 @@ GOTO planes_loop_inner
 //MARK_STREAMED_SCRIPT_AS_NO_LONGER_NEEDED planes.sc
 
 }
-
 
 WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
 WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
@@ -5603,6 +5817,7 @@ WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
 WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
 WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
 WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDI
+
 
 //SAVE GAME SETUP*************************************************************************************
 
@@ -6843,6 +7058,18 @@ ENDIF
 TERMINATE_THIS_SCRIPT
 }
 
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADD
 
 switch_update_stats_back_on:
 
@@ -6932,6 +7159,9 @@ setup_win_text:
 	set_text_colour	temp_integer_2 temp_integer_3 temp_integer_4 255
 RETURN
 }
+
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDIN
 
 {
 crane_manager:
@@ -7101,6 +7331,7 @@ VAR_TEXT_LABEL entry_exit_name
 	RETURN
 }
 
+RETURN
 
 {
 
@@ -7271,7 +7502,6 @@ remove_prop_main:
 	REMOVE_PICKUP save_housepickup[i]
 RETURN
 
-RETURN
 WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
 WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
 WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
@@ -7291,21 +7521,7 @@ WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
 WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
 WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
 WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
-WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
-WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
-WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
-WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
-WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
-WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
-WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
-WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
-WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
-WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
-WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
-WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
-WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
-WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
-RETURN
+WRITE_DEBUG PADD
 
 little_casino_cut:
 

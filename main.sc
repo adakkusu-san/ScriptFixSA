@@ -2711,19 +2711,11 @@ WAIT 0
 				IF NOT main_visible_area = 0
 					IF f1_scripted_cut = 0
 						IF LOCATE_CHAR_ON_FOOT_3D scplayer -2031.4 -116.5 1034.1 1.0 1.0 1.5 TRUE  
-							IF CAN_PLAYER_START_MISSION player1
-								IF flag_garage_mission_counter > 0
-									flag_player_on_mission = 1
-									SET_FADING_COLOUR 0 0 0
-									PRINT_BIG ( FAR_1 ) 1000 2 //"farlie mission 1" ANDY //The Tests 
-									SET_PLAYER_CONTROL player1 OFF
-									GOSUB mini_fade
-									LOAD_AND_LAUNCH_MISSION farlie1.sc
-								ENDIF
-							ENDIF
+							GOTO dschool_mission_start
 						ENDIF
 					ELSE
 						IF LOCATE_CHAR_ON_FOOT_3D scplayer testsX testsY testsZ 1.0 1.0 1.5 TRUE  
+							dschool_mission_start:
 							IF CAN_PLAYER_START_MISSION player1
 								IF flag_garage_mission_counter > 0
 									flag_player_on_mission = 1
@@ -2742,7 +2734,7 @@ WAIT 0
 			IF IS_PLAYER_PLAYING player1
 				IF CAN_PLAYER_START_MISSION player1
 					IF flag_mob_sanfran[3] = 1 
-					REPEAT 4 i
+						REPEAT 4 i
 						IF LOCATE_CHAR_ON_FOOT_3D scplayer traceX[i] traceY[i] traceZ[i] 1.2 1.2 2.0 FALSE
 							flag_player_on_mission = 1
 							SET_PLAYER_CONTROL player1 OFF
@@ -2751,7 +2743,7 @@ WAIT 0
 							menu_mode = i 
 							LOAD_AND_LAUNCH_MISSION racetour.sc
 						ENDIF
-					ENDREPEAT
+						ENDREPEAT
 					ENDIF
 				ENDIF
 			ENDIF
@@ -2767,8 +2759,8 @@ WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
 WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
 WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
 WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
-WRITE_DEBUG PADDI
-		
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDI
 
 // ***********************************************************************************************************
 // ****************************************ZERO RC MISSIONS***************************************************
@@ -4138,8 +4130,7 @@ GOTO R3missions_loop_date
 // FIXEDGROVE: START - moved some logic here
 
 dont_start_range_true:
-	sr_i = FALSE
-	i = TRUE
+	GOSUB toggle_open_main
 
 dont_start_range:
 	IF flag_dont_start_shooting_range = sr_i
@@ -4148,13 +4139,11 @@ dont_start_range:
 RETURN
 
 dont_start_range_false:
-	sr_i = TRUE
-	i = FALSE
+	GOSUB toggle_shut_main
 GOTO dont_start_range
 
 toggle_ammu_main_open:
-	sr_i = FALSE // a call is not ongoing
-	i = TRUE
+	GOSUB toggle_open_main
 
 toggle_ammu_main:
 	IF flag_sweet_mission_counter > 7 // if player has unlocked ammunation
@@ -4172,13 +4161,11 @@ toggle_ammu_main:
 RETURN
 
 toggle_ammu_main_shut:
-	sr_i = TRUE
-	i = FALSE
+	GOSUB toggle_shut_main
 GOTO toggle_ammu_main
 
 toggle_gym_main_open:
-	sr_i = FALSE
-	i = TRUE
+	GOSUB toggle_open_main
 
 toggle_gym_main:
 	IF switch_the_gym_interiors_off = sr_i
@@ -4190,9 +4177,18 @@ toggle_gym_main:
 RETURN
 
 toggle_gym_main_shut:
+	GOSUB toggle_shut_main
+GOTO toggle_gym_main
+
+toggle_open_main:
+	sr_i = FALSE
+	i = TRUE
+RETURN
+
+toggle_shut_main:
 	sr_i = TRUE
 	i = FALSE
-GOTO toggle_gym_main
+RETURN
 
 WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
 WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
@@ -4216,7 +4212,8 @@ WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
 WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
 WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
 WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
-WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPA
+WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
+WAIT 0
 
 // FIXEDGROVE: END
 

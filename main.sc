@@ -4780,7 +4780,7 @@ impound_loop_inner:
 					ENDIF
 				ENDIF
 			ELSE
-				IF tlf_underway = 2 //set in Steve’s mission cleanup
+				IF tlf_underway = 2 //set in Steveâ€™s mission cleanup
 					tlf_underway = 0
 				ENDIF
 				IF impound_area > 0
@@ -7227,7 +7227,7 @@ open_the_map_inner:
 				i = 9 //shabby house in rundown residential area
 				GOSUB create_sale_prop_main
 
-				i = 16 //Pirates In Men’s Pants Casino
+				i = 16 //Pirates In Menâ€™s Pants Casino
 				GOSUB create_sale_prop_main
 
 				i = 17 //The Camels Toe Casino

@@ -413,7 +413,7 @@ WAIT 0
 													WARP_CHAR_INTO_CAR_AS_PASSENGER crane_ped car 0
 													SET_CHAR_VISIBLE crane_ped FALSE
 
-												TIMERA = 0
+												//TIMERA = 0
 												//m_goals++
 												GOTO impexp_skip_over_this
 											ELSE
@@ -450,6 +450,7 @@ WAIT 0
 										IF NOT IS_CAR_DEAD export_car
 											//SET_CAR_STATUS export_car STATUS_PLAYER
 										ENDIF
+										impexp_skip_over_this:
 										m_goals++
 										TIMERA = 0
 									ELSE
@@ -462,7 +463,6 @@ WAIT 0
 						ENDIF
 
 					ENDIF
-					impexp_skip_over_this:
 
 					IF m_goals = 1
 
@@ -1426,80 +1426,6 @@ current_import_car_list[temp_int] = unlocked_import_cars[temp_int2]
 temp_int2 += 7
 ENDREPEAT
 
-/*
-	// sunday
-	SWITCH import_car_list_input
-		CASE 0
-			current_import_car_list[0] = unlocked_import_cars[0]
-			current_import_car_list[1] = unlocked_import_cars[7]
-			current_import_car_list[2] = unlocked_import_cars[14]
-			current_import_car_list[3] = unlocked_import_cars[21]
-			current_import_car_list[4] = unlocked_import_cars[28]
-			current_import_car_list[5] = unlocked_import_cars[35]
-		BREAK
-
-		// monday
-		CASE 1
-			current_import_car_list[0] = unlocked_import_cars[1]
-			current_import_car_list[1] = unlocked_import_cars[8]
-			current_import_car_list[2] = unlocked_import_cars[15]
-			current_import_car_list[3] = unlocked_import_cars[22]
-			current_import_car_list[4] = unlocked_import_cars[29]
-			current_import_car_list[5] = unlocked_import_cars[36]
-		BREAK
-
-		// tuesday
-		CASE 2
-			current_import_car_list[0] = unlocked_import_cars[2]
-			current_import_car_list[1] = unlocked_import_cars[9]
-			current_import_car_list[2] = unlocked_import_cars[16]
-			current_import_car_list[3] = unlocked_import_cars[23]
-			current_import_car_list[4] = unlocked_import_cars[30]
-			current_import_car_list[5] = unlocked_import_cars[37]
-		BREAK
-
-		// wednesday
-		CASE 3
-			current_import_car_list[0] = unlocked_import_cars[3]
-			current_import_car_list[1] = unlocked_import_cars[10]
-			current_import_car_list[2] = unlocked_import_cars[17]
-			current_import_car_list[3] = unlocked_import_cars[24]
-			current_import_car_list[4] = unlocked_import_cars[31]
-			current_import_car_list[5] = unlocked_import_cars[38]	   	
-		BREAK
-
-		// thursday
-		CASE 4
-			current_import_car_list[0] = unlocked_import_cars[4]
-			current_import_car_list[1] = unlocked_import_cars[11]
-			current_import_car_list[2] = unlocked_import_cars[18]
-			current_import_car_list[3] = unlocked_import_cars[25]
-			current_import_car_list[4] = unlocked_import_cars[32]
-			current_import_car_list[5] = unlocked_import_cars[39]
-		BREAK
-
-		// friday
-		CASE 5
-			current_import_car_list[0] = unlocked_import_cars[5]
-			current_import_car_list[1] = unlocked_import_cars[12]
-			current_import_car_list[2] = unlocked_import_cars[19]
-			current_import_car_list[3] = unlocked_import_cars[26]
-			current_import_car_list[4] = unlocked_import_cars[33]
-			current_import_car_list[5] = unlocked_import_cars[40]
-		BREAK
-
-		// saturday
-		CASE 6
-			current_import_car_list[0] = unlocked_import_cars[6]
-			current_import_car_list[1] = unlocked_import_cars[13]
-			current_import_car_list[2] = unlocked_import_cars[20]
-			current_import_car_list[3] = unlocked_import_cars[27]
-			current_import_car_list[4] = unlocked_import_cars[34]
-			current_import_car_list[5] = unlocked_import_cars[41]
-		BREAK
-	ENDSWITCH
-*/
-
 RETURN
 
 //get_model_cost:
@@ -1884,11 +1810,20 @@ ie_create_custom_plates:
 			ENDIF
 		BREAK
 		CASE JESTER
-			GENERATE_RANDOM_INT_IN_RANGE 0 3 temp_int
+			GENERATE_RANDOM_INT_IN_RANGE 0 5 temp_int
+			IF temp_int = 0
+				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &__SWAV__
+			ENDIF
 			IF temp_int = 1
-				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &_X2_GAV_
+				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &_GR01N__
 			ENDIF
 			IF temp_int = 2
+				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &_G_MAN__
+			ENDIF
+			IF temp_int = 3
+				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &_X2_GAV_
+			ENDIF
+			IF temp_int = 4
 				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &__G3PO__
 			ENDIF
 		BREAK
@@ -1909,6 +1844,9 @@ ie_create_custom_plates:
 		BREAK
 		CASE FELTZER
 			GENERATE_RANDOM_INT_IN_RANGE 0 5 temp_int
+			IF temp_int = 0
+				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &DR_DR_F_	
+			ENDIF
 			IF temp_int = 1
 				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &433_ADF_	
 			ENDIF
@@ -1916,6 +1854,9 @@ ie_create_custom_plates:
 				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &DR_F_MBE	
 			ENDIF	
 			IF temp_int = 3
+				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &GPP4YR0L	
+			ENDIF
+			IF temp_int = 4
 				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &ANN_F3RG	
 			ENDIF
 		BREAK
@@ -1980,6 +1921,12 @@ ie_create_custom_plates:
 			IF temp_int = 0
 				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &T00_FAST 
 			ENDIF
+			IF temp_int = 1
+				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &EA_SUCKS 
+			ENDIF
+			IF temp_int = 2
+				CUSTOM_PLATE_FOR_NEXT_CAR current_import_car_list[impexp_selected_car] &FUCK_Y0U 
+			ENDIF
 		BREAK
 		DEFAULT
 			GOSUB ie_random_custom_plate
@@ -2039,13 +1986,7 @@ WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
 WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
 WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
 WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
-WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
-WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
-WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
-WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
-WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
-WRITE_DEBUG PADDINGXPADDINGXPADDINGXPADDINGXPADDINGX
-RETURN
+WRITE_DEBUG PADDINGXPA
 
 
 }			

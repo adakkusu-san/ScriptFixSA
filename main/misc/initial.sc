@@ -472,10 +472,8 @@ propertyZ[31] = 4.3965
 
 save_houseprice[31] = 10000
 
-REPEAT 32 i
-IF i < 3
-	i = 3
-ENDIF
+i = 3
+WHILE i < 32
 SWITCH i
 CASE 4
 CASE 5
@@ -511,7 +509,8 @@ CASE 30
 	GOSUB create_sale_prop_no_remove_main
 ENDSWITCH
 SET_CLOSEST_ENTRY_EXIT_FLAG propertyX[i] propertyY[i] 10.0 ENTRYEXITS_FLAG_ENABLED FALSE
-ENDREPEAT
+i++
+ENDWHILE
 
 
 // ***************************************BLIPS******************************************************

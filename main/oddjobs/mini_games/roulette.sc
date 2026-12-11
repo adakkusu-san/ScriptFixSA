@@ -45,32 +45,20 @@ GENERATE_RANDOM_INT_IN_RANGE 0 19 spin_result
 
 ++ total_roulette_tables
 
-if gambling_stat_fl < 1.0
-	if total_roulette_tables = 1
-	or total_roulette_tables = 5
+if total_roulette_tables = 1
+or total_roulette_tables = 5
+	if gambling_stat_fl < 1.0
 		spin_result = 0
-	endif
-else
-	if gambling_stat_fl < 10.0
-		if total_roulette_tables = 1
-		or total_roulette_tables = 5
-			spin_result = 5
-		endif
 	else
-		if gambling_stat_fl < 100.0
-			if total_roulette_tables = 1
-			or total_roulette_tables = 5
-				spin_result = 10
-			endif
+		if gambling_stat_fl < 10.0
+			spin_result = 5
 		else
-			if gambling_stat_fl < 1000.0
-				if total_roulette_tables = 1
-				or total_roulette_tables = 5
-					spin_result = 14
-				endif
+			if gambling_stat_fl < 100.0
+				spin_result = 10
 			else
-				if total_roulette_tables = 1
-				or total_roulette_tables = 5
+				if gambling_stat_fl < 1000.0
+					spin_result = 14
+				else
 					spin_result = 17
 				endif
 			endif
@@ -330,28 +318,22 @@ roulette_script_loop:
 													if IS_XBOX_VERSION
 														if IS_WIDESCREEN_ON_IN_OPTIONS
 															GET_OFFSET_FROM_OBJECT_IN_WORLD_COORDS roulette_table -0.5348 -2.3653 1.0906 x y z
-															SET_FIXED_CAMERA_POSITION x y z 0.0 0.0 0.0
-															GET_OFFSET_FROM_OBJECT_IN_WORLD_COORDS roulette_table -0.4623 -1.5448 0.5236 x y z
-															POINT_CAMERA_AT_POINT x y z INTERPOLATION
+															GET_OFFSET_FROM_OBJECT_IN_WORLD_COORDS roulette_table -0.4623 -1.5448 0.5236 temp_float_1 temp_float_2 temp_float_3
 														else
 															GET_OFFSET_FROM_OBJECT_IN_WORLD_COORDS roulette_table -0.7407 -1.7668 1.4824 x y z
-															SET_FIXED_CAMERA_POSITION x y z 0.0 0.0 0.0
-															GET_OFFSET_FROM_OBJECT_IN_WORLD_COORDS roulette_table -0.6227 -1.1631 0.694 x y z
-															POINT_CAMERA_AT_POINT x y z INTERPOLATION
+															GET_OFFSET_FROM_OBJECT_IN_WORLD_COORDS roulette_table -0.6227 -1.1631 0.694 temp_float_1 temp_float_2 temp_float_3
 														endif
 													else
 														if IS_WIDESCREEN_ON_IN_OPTIONS
 															GET_OFFSET_FROM_OBJECT_IN_WORLD_COORDS roulette_table -0.6320 -1.9669 1.9144 x y z
-															SET_FIXED_CAMERA_POSITION x y z 0.0 0.0 0.0
-															GET_OFFSET_FROM_OBJECT_IN_WORLD_COORDS roulette_table -0.5003 -1.3914 1.1073 x y z
-															POINT_CAMERA_AT_POINT x y z INTERPOLATION
+															GET_OFFSET_FROM_OBJECT_IN_WORLD_COORDS roulette_table -0.5003 -1.3914 1.1073 temp_float_1 temp_float_2 temp_float_3
 														else
 															GET_OFFSET_FROM_OBJECT_IN_WORLD_COORDS roulette_table -0.5689 -1.5476 1.8759 x y z
-															SET_FIXED_CAMERA_POSITION x y z 0.0 0.0 0.0
-															GET_OFFSET_FROM_OBJECT_IN_WORLD_COORDS roulette_table -0.4106 -1.0626 1.0159 x y z
-															POINT_CAMERA_AT_POINT x y z INTERPOLATION
+															GET_OFFSET_FROM_OBJECT_IN_WORLD_COORDS roulette_table -0.4106 -1.0626 1.0159 temp_float_1 temp_float_2 temp_float_3
 														endif
 													endif
+															SET_FIXED_CAMERA_POSITION x y z 0.0 0.0 0.0
+															POINT_CAMERA_AT_POINT temp_float_1 temp_float_2 temp_float_3 INTERPOLATION
 													SET_NEAR_CLIP 0.1
 
 													USE_TEXT_COMMANDS TRUE
@@ -473,21 +455,22 @@ roulette_script_loop:
 						text_positionn_y += rou_text_x[1]
 
 						GOSUB setup_text_roulette 
-						IF roulette_flag > 0
 							SET_TEXT_COLOUR 134 155 184 255 
+
+						IF roulette_flag > 0
 							DISPLAY_TEXT rou_text_x[0] text_positionn_y ROU_WON
+						ELSE
+							DISPLAY_TEXT rou_text_x[0] text_positionn_y ROUTHIS
+						ENDIF
+
 							text_positionn_y += rou_text_y[1]
 
 							GOSUB setup_text_roulette
 							SET_TEXT_SCALE rou_x_scale[1] rou_y_scale[1] 
+
+						IF roulette_flag > 0
 							DISPLAY_TEXT_WITH_NUMBER rou_text_x[0] text_positionn_y DOLLAR winnings_this_round 
 						ELSE
-							SET_TEXT_COLOUR 134 155 184 255 
-							DISPLAY_TEXT rou_text_x[0] text_positionn_y ROUTHIS
-							text_positionn_y += rou_text_y[1]
-
-							GOSUB setup_text_roulette
-							SET_TEXT_SCALE rou_x_scale[1] rou_y_scale[1] 
 							DISPLAY_TEXT_WITH_NUMBER rou_text_x[0] text_positionn_y DOLLAR spot_bet 
 						ENDIF
 
@@ -916,96 +899,20 @@ roulette_script_loop:
 						SET_OBJECT_COORDINATES chips_stack x y z
 					ENDIF
 				ELSE
-					IF flag > 0
-						IF flag > 3
-							CLEAR_HELP
-						ENDIF
-						delete_char	croupier
-						//remove_animation CASINO
-						mark_model_as_no_longer_needed roulette_model
-						
-						reset_all_bets_flag = 1
-						GOSUB reset_all_bets
-						i = 0//CLEAR TABLE OF CHIPS
-						WHILE i < 151
-							DELETE_OBJECT placed_chips[i]
-							++ i
-						ENDWHILE
-						DELETE_OBJECT chips_stack
-						DELETE_OBJECT roulette_wheel
-						
-						flag = 0
-					ENDIF
+					GOSUB roulette_small_cleanup
 				ENDIF//IS_PLAYER_PLAYING
 			ELSE
-				IF flag > 0
-					IF flag > 3
-						CLEAR_HELP
-					ENDIF
-					delete_char	croupier
-					//remove_animation CASINO
-					mark_model_as_no_longer_needed roulette_model
-					
-					reset_all_bets_flag = 1
-					GOSUB reset_all_bets
-					i = 0//CLEAR TABLE OF CHIPS
-					WHILE i < 151
-						DELETE_OBJECT placed_chips[i]
-						++ i
-					ENDWHILE
-					DELETE_OBJECT chips_stack
-					DELETE_OBJECT roulette_wheel
-					
-					flag = 0
-				ENDIF
+				GOSUB roulette_small_cleanup
 				-- total_roulette_tables
 				TERMINATE_THIS_SCRIPT
 			endif//IS_OBJECT_WITHIN_BRAIN_ACTIVATION_RANGE
 		ELSE
-			IF flag > 0
-				IF flag > 3
-					CLEAR_HELP
-				ENDIF
-				delete_char	croupier
-				//remove_animation CASINO
-				mark_model_as_no_longer_needed roulette_model
-				
-				reset_all_bets_flag = 1
-				GOSUB reset_all_bets
-				i = 0//CLEAR TABLE OF CHIPS
-				WHILE i < 151
-					DELETE_OBJECT placed_chips[i]
-					++ i
-				ENDWHILE
-				DELETE_OBJECT chips_stack
-				DELETE_OBJECT roulette_wheel
-				
-				flag = 0
-			ENDIF
+			GOSUB roulette_small_cleanup
 			-- total_roulette_tables
 			TERMINATE_THIS_SCRIPT
 		endif//IS_OBJECT_WITHIN_BRAIN_ACTIVATION_RANGE
 	ELSE
-		IF flag > 0
-			IF flag > 3
-				CLEAR_HELP
-			ENDIF
-			delete_char	croupier
-			//remove_animation CASINO
-			mark_model_as_no_longer_needed roulette_model
-			
-			reset_all_bets_flag = 1
-			GOSUB reset_all_bets
-			i = 0//CLEAR TABLE OF CHIPS
-			WHILE i < 151
-				DELETE_OBJECT placed_chips[i]
-				++ i
-			ENDWHILE
-			DELETE_OBJECT chips_stack
-			DELETE_OBJECT roulette_wheel
-			
-			flag = 0
-		ENDIF
+		GOSUB roulette_small_cleanup
 		-- total_roulette_tables
 		TERMINATE_THIS_SCRIPT
 	ENDIF//DOES_OBJECT_EXIST
@@ -1013,6 +920,26 @@ roulette_script_loop:
 GOTO roulette_script_loop
 
 
+roulette_small_cleanup:
+	IF flag > 0
+		IF flag > 3
+			CLEAR_HELP
+		ENDIF
+		delete_char	croupier
+		//remove_animation CASINO
+		mark_model_as_no_longer_needed roulette_model
+		reset_all_bets_flag = 1
+		GOSUB reset_all_bets
+		i = 0//CLEAR TABLE OF CHIPS
+		WHILE i < 151
+			DELETE_OBJECT placed_chips[i]
+			++ i
+		ENDWHILE
+		DELETE_OBJECT chips_stack
+		DELETE_OBJECT roulette_wheel
+		flag = 0
+	ENDIF
+RETURN
 
 
 check_bet_on_selection:

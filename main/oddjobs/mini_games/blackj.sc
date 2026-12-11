@@ -313,33 +313,32 @@ max_bet = -99
 																	temp_int = 0
 																	GET_FLOAT_STAT GAMBLING temp_float
 																	
-																	IF max_bet = 1000000
+																	SWITCH max_bet
+																	CASE 1000000
 																		IF temp_float < 1000.0
 																			PRINT_NOW GAMBSTA 5000 1
 																			temp_int = 1
 																		ENDIF
-																	ELSE
-																		IF max_bet = 100000
+																	BREAK
+																		CASE 100000
 																			IF temp_float < 100.0
 																				PRINT_NOW GAMBSTA 5000 1 
 																				temp_int = 1
 																			ENDIF
-																		ELSE
-																			IF max_bet = 10000
+																		BREAK
+																			CASE 10000
 																				IF temp_float < 10.0
 																					PRINT_NOW GAMBSTA 5000 1 
 																					temp_int = 1
 																				ENDIF
-																			ELSE
-																				IF max_bet = 1000
+																			BREAK
+																				CASE 1000
 																					IF temp_float < 1.0
 																						PRINT_NOW GAMBSTA 5000 1 
 																						temp_int = 1
 																					ENDIF
-																				ENDIF
-																			ENDIF
-																		ENDIF
-																	ENDIF
+																				BREAK
+																	ENDSWITCH
 
 																	// ok to proceed
 																	IF temp_int = 0
@@ -413,28 +412,13 @@ max_bet = -99
 														ENDIF
 													ENDIF
 												ELSE
-													IF help_flag = 1
-														CLEAR_THIS_PRINT BJ_2
-														CLEAR_THIS_PRINT GAMBSTA
-														CLEAR_HELP
-														help_flag = 0
-													ENDIF	
+													GOSUB black_jack_mini_cleanup
 												ENDIF
 											ELSE
-												IF help_flag = 1
-													CLEAR_THIS_PRINT BJ_2
-													CLEAR_THIS_PRINT GAMBSTA
-													CLEAR_HELP
-													help_flag = 0
-												ENDIF	
+												GOSUB black_jack_mini_cleanup
 											ENDIF
 										ELSE
-											IF help_flag = 1
-												CLEAR_THIS_PRINT BJ_2
-												CLEAR_THIS_PRINT GAMBSTA
-												CLEAR_HELP
-												help_flag = 0
-											ENDIF	
+											GOSUB black_jack_mini_cleanup
 										ENDIF
 									ELSE
 										iSetCasinoPanic = 1
@@ -485,8 +469,14 @@ black_jack_cleanup_top:
 	m_stage = 0
 RETURN
 
-
-
+black_jack_mini_cleanup:
+	IF help_flag = 1
+		CLEAR_THIS_PRINT BJ_2
+		CLEAR_THIS_PRINT GAMBSTA
+		CLEAR_HELP
+		help_flag = 0
+	ENDIF	
+RETURN
 
 
 mission_loop_BLACKJ:
@@ -1069,14 +1059,11 @@ SCREEN_POS_Y[26] = 233.0000
 
 			IF NOT IS_CHAR_DEAD croupier
 				GENERATE_RANDOM_INT_IN_RANGE 0 2 temp_int
-				SWITCH temp_int
-					CASE 0
+				IF temp_int = 0
 						SET_CHAR_SAY_SCRIPT	croupier SOUND_J_BET_1 TRUE TRUE FALSE	
-					BREAK
-					CASE 1
+				ELSE
 						SET_CHAR_SAY_SCRIPT	croupier SOUND_J_BET_2 TRUE TRUE FALSE
-					BREAK
-				ENDSWITCH
+				ENDIF
 			ENDIF
 
 			m_stage++
@@ -1157,14 +1144,11 @@ bj_m_stage_1:
 				bj_initial_stake = bj_bet1
 				IF NOT IS_CHAR_DEAD croupier
 					GENERATE_RANDOM_INT_IN_RANGE 0 2 temp_int
-					SWITCH temp_int
-						CASE 0
+					IF temp_int = 0
 							SET_CHAR_SAY_SCRIPT	croupier SOUND_J_BET_1 TRUE TRUE FALSE	
-						BREAK
-						CASE 1
+					ELSE
 							SET_CHAR_SAY_SCRIPT	croupier SOUND_J_BET_2 TRUE TRUE FALSE
-						BREAK
-					ENDSWITCH
+					ENDIF
 				ENDIF
 			ENDIF
 
@@ -2279,14 +2263,13 @@ bj_m_stage_4:
 									  
 		// draw split arrow
 		IF player_has_split = 1
+				GOSUB bj_text_arrow
 			IF player_has_stuck1 = 0
-				
-				GOSUB bj_text_arrow
-				DISPLAY_TEXT SCREEN_POS_X[22] SCREEN_POS_Y[22] BJ_ARR  // >
+				i = 22
 			ELSE
-				GOSUB bj_text_arrow
-				DISPLAY_TEXT SCREEN_POS_X[23] SCREEN_POS_Y[23] BJ_ARR  // >
+				i = 23
 			ENDIF
+				DISPLAY_TEXT SCREEN_POS_X[i] SCREEN_POS_Y[i] BJ_ARR  // >
 		ENDIF
 
 
@@ -2655,14 +2638,11 @@ bj_m_stage_6:
 						ENDSWITCH
 					ELSE
 						GENERATE_RANDOM_INT_IN_RANGE 0 2 temp_int
-						SWITCH temp_int
-							CASE 0
+						IF temp_int = 0
 								SET_CHAR_SAY_SCRIPT	croupier SOUND_J_DRW_1 TRUE TRUE FALSE
-							BREAK
-							CASE 1
+						ELSE
 								SET_CHAR_SAY_SCRIPT	croupier SOUND_J_DRW_2 TRUE TRUE FALSE
-							BREAK
-						ENDSWITCH
+						ENDIF
 					ENDIF
 				ENDIF
 			ENDIF
@@ -4078,24 +4058,7 @@ RETURN
 	VAR_INT out_card_value	// output
 	convert_card_value:
 
-		IF in_card_value < 14
-			out_card_value = in_card_value
-		ENDIF
-
-		IF in_card_value <	27
-		AND in_card_value > 13
-			out_card_value = in_card_value - 13
-		ENDIF 
-		
-		IF in_card_value <	40
-		AND in_card_value > 26
-			out_card_value = in_card_value - 26
-		ENDIF 
-		
-		IF in_card_value <	53
-		AND in_card_value > 39
-			out_card_value = in_card_value - 39
-		ENDIF
+		GOSUB convert_card_value_for_splits
 	
 		IF out_card_value < 14
 			IF out_card_value > 10

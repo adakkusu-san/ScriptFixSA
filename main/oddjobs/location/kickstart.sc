@@ -474,7 +474,7 @@ SET_AREA_VISIBLE 14 // 13
 REQUEST_COLLISION -1473.187 1565.173
 SET_CHAR_COORDINATES scplayer -1473.187 1565.173 1051.589
 SET_CHAR_AREA_VISIBLE scplayer 14
-DISPLAY_RADAR TRUE
+//DISPLAY_RADAR TRUE // FIXEDGROVE: comment out
 
 SET_CHAR_HEADING scplayer 266.488
 LOAD_SCENE -1473.187 1565.173 1051.789 
@@ -524,26 +524,30 @@ WHILE index_kickstart < TOTAL_CHECKPOINTS_KICKSTART
 		red_value_kickstart = 0 
 		green_value_kickstart = 255
 		blue_value_kickstart = 0
+		i = 1 // FIXEDGROVE
 	ENDIF
 
 	IF corona_colour[index_kickstart] = 1 // AMBER
 		red_value_kickstart = 255 
 		green_value_kickstart = 150
 		blue_value_kickstart = 0
+		i = 4 // FIXEDGROVE
 	ENDIF
 
 	IF corona_colour[index_kickstart] = 2 // RED
 		red_value_kickstart = 255 
 		green_value_kickstart = 0
 		blue_value_kickstart = 0
+		i = 0 // FIXEDGROVE
 	ENDIF
 
 
 
 	
-	DRAW_CORONA checkpointX_kickstart[index_kickstart] checkpointX_kickstart[index_kickstart] checkpointX_kickstart[index_kickstart] corona_size_kickstart CORONATYPE_SHINYSTAR FLARETYPE_NONE red_value_kickstart green_value_kickstart blue_value_kickstart
-	ADD_BLIP_FOR_COORD_OLD checkpointX_kickstart[index_kickstart] checkpointX_kickstart[index_kickstart] checkpointX_kickstart[index_kickstart] 0 BLIP_ONLY checkpoint_blip_kickstart[index_kickstart] 
+	DRAW_CORONA checkpointX_kickstart[index_kickstart] checkpointY_kickstart[index_kickstart] checkpointZ_kickstart[index_kickstart] corona_size_kickstart CORONATYPE_SHINYSTAR FLARETYPE_NONE red_value_kickstart green_value_kickstart blue_value_kickstart // FIXEDGROVE: fixed the coords
+	ADD_BLIP_FOR_COORD_OLD checkpointX_kickstart[index_kickstart] checkpointY_kickstart[index_kickstart] checkpointZ_kickstart[index_kickstart] 0 BLIP_ONLY checkpoint_blip_kickstart[index_kickstart] // FIXEDGROVE: fixed the coords
 	CHANGE_BLIP_SCALE checkpoint_blip_kickstart[index_kickstart] 1
+	CHANGE_BLIP_COLOUR checkpoint_blip_kickstart[index_kickstart] i // FIXEDGROVE
 	index_kickstart++
 
 ENDWHILE
@@ -794,7 +798,7 @@ RESTORE_CAMERA_JUMPCUT
 SWITCH_WIDESCREEN OFF
 SET_PLAYER_CONTROL player1 ON
 CAMERA_RESET_NEW_SCRIPTABLES
-DISPLAY_RADAR FALSE
+//DISPLAY_RADAR FALSE // FIXEDGROVE: comment out
 
 
 
@@ -1500,7 +1504,7 @@ RETURN
 // *************************************** Mission Cleanup *********************************
 
 mission_cleanup_kickstart:
-	DISPLAY_RADAR TRUE
+	//DISPLAY_RADAR TRUE // FIXEDGROVE: comment out
 	CLEAR_EXTRA_COLOURS FALSE
 	flag_player_on_mission = 0
 	CLEAR_PRINTS
@@ -1511,39 +1515,9 @@ mission_cleanup_kickstart:
 	CAMERA_RESET_NEW_SCRIPTABLES
 
 
-	REMOVE_BLIP checkpoint_blip_kickstart[0]
-	REMOVE_BLIP checkpoint_blip_kickstart[1]
-	REMOVE_BLIP checkpoint_blip_kickstart[2]
-	REMOVE_BLIP checkpoint_blip_kickstart[3]
-	REMOVE_BLIP checkpoint_blip_kickstart[4]
-	REMOVE_BLIP checkpoint_blip_kickstart[5]
-	REMOVE_BLIP checkpoint_blip_kickstart[6]
-	REMOVE_BLIP checkpoint_blip_kickstart[7]
-	REMOVE_BLIP checkpoint_blip_kickstart[8]
-	REMOVE_BLIP checkpoint_blip_kickstart[9]
-	REMOVE_BLIP checkpoint_blip_kickstart[10]
-	REMOVE_BLIP checkpoint_blip_kickstart[11]
-	REMOVE_BLIP checkpoint_blip_kickstart[12]
-	REMOVE_BLIP checkpoint_blip_kickstart[13]
-	REMOVE_BLIP checkpoint_blip_kickstart[14]
-	REMOVE_BLIP checkpoint_blip_kickstart[15]
-	REMOVE_BLIP checkpoint_blip_kickstart[16]
-	REMOVE_BLIP checkpoint_blip_kickstart[17]
-	REMOVE_BLIP checkpoint_blip_kickstart[18]
-	REMOVE_BLIP checkpoint_blip_kickstart[19]
-	REMOVE_BLIP checkpoint_blip_kickstart[20]
-	REMOVE_BLIP checkpoint_blip_kickstart[21]
-	REMOVE_BLIP checkpoint_blip_kickstart[22]
-	REMOVE_BLIP checkpoint_blip_kickstart[23]
-	REMOVE_BLIP checkpoint_blip_kickstart[24]
-	REMOVE_BLIP checkpoint_blip_kickstart[25]
-	REMOVE_BLIP checkpoint_blip_kickstart[26]
-	REMOVE_BLIP checkpoint_blip_kickstart[27]
-	REMOVE_BLIP checkpoint_blip_kickstart[28]
-	REMOVE_BLIP checkpoint_blip_kickstart[29]
-	REMOVE_BLIP checkpoint_blip_kickstart[30]
-	REMOVE_BLIP checkpoint_blip_kickstart[31]
-	REMOVE_BLIP checkpoint_blip_kickstart[32]
+	REPEAT 32 i
+	REMOVE_BLIP checkpoint_blip_kickstart[i]
+	ENDREPEAT
 
 	REMOVE_BLIP bike_blip_kickstart
 
@@ -1587,7 +1561,7 @@ mission_cleanup_kickstart:
 
 
 
-	DISPLAY_RADAR TRUE
+	//DISPLAY_RADAR TRUE // FIXEDGROVE: comment out
 
 	MARK_CAR_AS_NO_LONGER_NEEDED bike_kickstart
 
